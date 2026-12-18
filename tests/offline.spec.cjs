@@ -1,0 +1,27 @@
+const { test, expect } = require('playwright/test')
+const { pathToFileURL } = require('node:url')
+const { resolve } = require('node:path')
+
+test('双击入口断网可搜索、对比和采样地势', async ({ page, context }) => {
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  await context.setOffline(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(pathToFileURL(resolve('index.html')).href)
+  await page.locator('#search').click()
+  await page.locator('#content input').fill('240')
+  await page.locator('#content input').press('Enter')
+  await page.getByRole('button', { name: /蜀汉.*成都/ }).click()
+  await page.getByRole('button', { name: '地势', exact: true }).click()
+  await expect(page.locator('#popup')).toContainText('现代地势')
+  await page.locator('#popup canvas').click()
+  await expect(page.locator('#popup')).toContainText('海拔约')
+  await page.keyboard.press('Escape')
+  await page.locator('#compare').click()
+  await page.locator('#overlay').click()
+  await expect(page.locator('#overlapKey')).toContainText('共有约')
+  expect(errors).toEqual([])
+})

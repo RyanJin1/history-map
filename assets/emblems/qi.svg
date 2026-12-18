@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>齐国 · 鱼跃东海</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#bfdcec"/><stop offset=".52" stop-color="#7eb8d9"/><stop offset="1" stop-color="#499bca"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M5 33Q18 9 47 19L59 9 56 24 60 36 46 28Q35 49 7 37L19 34Q24 30 19 24L12 31ZM24 23Q29 28 25 36Q34 35 41 24Q34 21 24 23Z"/>
+<path fill="#4087b0" fill-rule="evenodd" d="M20 16Q26 7 38 6L35 14ZM33 40 42 36 43 43Z"/>
+<circle cx="16" cy="30" r="2" fill="#bcdaeb"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M5 48Q13 41 30 46T59 44Q51 56 31 51T5 48M15 55Q21 52 44 57Q25 62 15 55"/>
+</svg>

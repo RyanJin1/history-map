@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>辽 · 海东青</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#d5e6cd"/><stop offset=".52" stop-color="#abcd9a"/><stop offset="1" stop-color="#88b971"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M8 48 23 34 7 32 22 25 5 19 23 18 14 7Q29 7 44 16Q56 14 59 28L51 25 42 30Q34 39 41 55L30 48 23 59 23 44ZM31 18 40 25 46 21Z"/>
+<path fill="#76a162" fill-rule="evenodd" d="M53 29 57 34 43 35 42 32Z"/>
+</svg>

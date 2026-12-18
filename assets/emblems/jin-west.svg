@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>西晋 · 云头如意</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#e3d5ee"/><stop offset=".52" stop-color="#c6abdb"/><stop offset="1" stop-color="#af88cd"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 4Q41 4 45 13C66 13 62 40 44 39L37 33Q59 36 51 21Q48 17 40 19Q32 2 24 19Q7 16 13 29Q16 35 27 33L20 39C2 40 -2 13 19 13Q23 4 32 4Z"/>
+<path fill="#9876b2" fill-rule="evenodd" d="M32 18 42 26 35 33 38 51 32 61 26 51 29 33 22 26Z"/>
+<path fill="#e1d3ec" fill-rule="evenodd" d="M32 23 35 26 32 29 29 26Z"/>
+</svg>

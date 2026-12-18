@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>北魏 · 莲华</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c8dae6"/><stop offset=".52" stop-color="#8fb4cd"/><stop offset="1" stop-color="#6196b9"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 4Q17 21 32 40Q47 21 32 4M32 44Q17 55 32 60Q47 55 32 44"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M10 13Q11 40 28 42Q20 31 21 21ZM3 32Q5 51 22 52L25 46Q13 44 9 34Z"/>
+<path fill="#5482a1" fill-rule="evenodd" d="M12 54 21 55 26 60Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M10 13Q11 40 28 42Q20 31 21 21ZM3 32Q5 51 22 52L25 46Q13 44 9 34Z"/>
+<path fill="#5482a1" fill-rule="evenodd" d="M12 54 21 55 26 60Z"/>
+</g>
+</svg>

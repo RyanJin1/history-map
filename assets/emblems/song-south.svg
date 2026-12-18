@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>南宋 · 疏影梅枝</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c2e6dc"/><stop offset=".52" stop-color="#83ccb9"/><stop offset="1" stop-color="#50b79c"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M6 56Q32 45 45 18L41 36 58 26 49 38 37 42 22 54ZM19 47 14 31 23 43Z"/>
+<g transform="rotate(0 23 23)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 18Q14 10 20 6Q29 4 26 16L24 18Z"/>
+</g>
+<g transform="rotate(72 23 23)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 18Q14 10 20 6Q29 4 26 16L24 18Z"/>
+</g>
+<g transform="rotate(144 23 23)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 18Q14 10 20 6Q29 4 26 16L24 18Z"/>
+</g>
+<g transform="rotate(216 23 23)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 18Q14 10 20 6Q29 4 26 16L24 18Z"/>
+</g>
+<g transform="rotate(288 23 23)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 18Q14 10 20 6Q29 4 26 16L24 18Z"/>
+</g>
+<circle cx="23" cy="23" r="4" fill="#469f88"/>
+<circle cx="49" cy="13" r="6" fill="#469f88"/>
+<path fill="#469f88" fill-rule="evenodd" d="M34 51Q42 43 56 50Q46 60 34 51Z"/>
+</svg>

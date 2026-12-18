@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>南唐 · 残月梧桐</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#e0d8ee"/><stop offset=".52" stop-color="#bfb0dc"/><stop offset="1" stop-color="#a590ce"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M44 5C13 10 9 45 38 54C6 58 -2 7 44 5Z"/>
+<path fill="#907db3" fill-rule="evenodd" d="M43 15 38 26 27 22 31 32 25 35 40 39 39 51 44 58 44 39 59 35 53 30 57 20 47 25Z"/>
+<path fill="#ded6ed" fill-rule="evenodd" d="M42 26 44 33 48 30 43 37 36 32 41 33Z"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>西汉 · 云气玉璧</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f3c8c2"/><stop offset=".52" stop-color="#e79083"/><stop offset="1" stop-color="#dd6251"/></linearGradient></defs>
+<circle fill="none" cx="32" cy="32" r="25" stroke="url(#metal)" stroke-width="5"/>
+<circle fill="none" cx="32" cy="32" r="8" stroke="#c05546" stroke-width="4"/>
+<g transform="rotate(0 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M14 25C18 10 39 6 43 16C47 26 33 27 35 19C40 22 41 16 35 16Q24 15 14 25Z"/>
+</g>
+<g transform="rotate(120 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M14 25C18 10 39 6 43 16C47 26 33 27 35 19C40 22 41 16 35 16Q24 15 14 25Z"/>
+</g>
+<g transform="rotate(240 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M14 25C18 10 39 6 43 16C47 26 33 27 35 19C40 22 41 16 35 16Q24 15 14 25Z"/>
+</g>
+</svg>

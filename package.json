@@ -1,0 +1,32 @@
+{
+  "name": "shanheji",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 8108",
+    "build": "next build",
+    "build:offline": "node scripts/offline.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run src",
+    "test:e2e": "playwright test tests/atlas.spec.cjs --workers=1",
+    "preview": "python3 -m http.server 8108 --bind 127.0.0.1 --directory out",
+    "predev": "node scripts/public.mjs",
+    "prebuild": "node scripts/public.mjs",
+    "test:offline": "npm run build:offline && playwright test tests/offline.spec.cjs --workers=1",
+    "postbuild": "npm run build:offline"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.27.0",
+    "playwright": "1.63.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

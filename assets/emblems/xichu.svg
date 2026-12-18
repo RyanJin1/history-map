@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>西楚 · 重瞳</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#e5c9db"/><stop offset=".52" stop-color="#cb92b5"/><stop offset="1" stop-color="#b66597"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M31 11Q17 11 4 6L14 19Q22 15 31 15ZM31 54Q17 53 6 44Q14 58 31 60Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M31 11Q17 11 4 6L14 19Q22 15 31 15ZM31 54Q17 53 6 44Q14 58 31 60Z"/>
+</g>
+<path fill="url(#metal)" fill-rule="evenodd" d="M2 33Q31 2 62 33Q32 65 2 33ZM11 33Q32 53 53 33Q32 13 11 33Z"/>
+<circle fill="none" cx="32" cy="33" r="8" stroke="#9e5883" stroke-width="4"/>
+<circle cx="32" cy="33" r="3" fill="#e4c6d9"/>
+</svg>

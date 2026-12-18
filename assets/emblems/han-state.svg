@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>韩国 · 层台</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#d6e5ca"/><stop offset=".52" stop-color="#abca93"/><stop offset="1" stop-color="#89b467"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 4 44 16H20ZM16 20H48L55 27H9ZM13 30H51V36H13ZM11 39H53L61 46H3ZM7 49H27V55H7ZM37 49H57V55H37Z"/>
+<path fill="#779d5a" fill-rule="evenodd" d="M32 48 36 54 32 61 28 54Z"/>
+</svg>

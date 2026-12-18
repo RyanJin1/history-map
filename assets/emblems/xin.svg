@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>新朝 · 泉币</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#d4e3cf"/><stop offset=".52" stop-color="#a8c59e"/><stop offset="1" stop-color="#84ae76"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 6H42V25L54 44 50 56H14L10 44 22 25ZM28 12H36V19H28ZM17 45 21 50H43L47 45 37 29V24H27V29Z"/>
+<path fill="#739767" fill-rule="evenodd" d="M29 30H35V37H40V42H24V37H29Z"/>
+</svg>

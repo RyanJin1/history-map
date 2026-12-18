@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>金 · 双鱼</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f2e6c4"/><stop offset=".52" stop-color="#e5cd86"/><stop offset="1" stop-color="#dbb955"/></linearGradient></defs>
+<g transform="rotate(0 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M7 34Q6 7 32 6Q50 5 57 21Q41 34 30 22Q21 14 15 30L23 28 16 39 5 45ZM40 15A3 3 0 1 0 46 15A3 3 0 1 0 40 15Z"/>
+</g>
+<g transform="rotate(180 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M7 34Q6 7 32 6Q50 5 57 21Q41 34 30 22Q21 14 15 30L23 28 16 39 5 45ZM40 15A3 3 0 1 0 46 15A3 3 0 1 0 40 15Z"/>
+</g>
+<path fill="#bfa14a" fill-rule="evenodd" d="M32 25 39 32 32 39 25 32Z"/>
+</svg>

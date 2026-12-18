@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>蜀汉 · 卧龙羽扇</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c2e5d6"/><stop offset=".52" stop-color="#84caad"/><stop offset="1" stop-color="#52b58b"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 3Q41 12 32 43Q23 12 32 3Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 9Q14 19 29 43L25 14ZM12 17Q5 30 26 44L16 21ZM5 28Q3 42 24 46L10 34Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 9Q14 19 29 43L25 14ZM12 17Q5 30 26 44L16 21ZM5 28Q3 42 24 46L10 34Z"/>
+</g>
+<path fill="#479d79" fill-rule="evenodd" d="M24 47H40L37 51H34L35 60H29L30 51H27Z"/>
+</svg>

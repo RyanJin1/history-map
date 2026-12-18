@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>赵国 · 乘风轮</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#e6d6ee"/><stop offset=".52" stop-color="#cdaddc"/><stop offset="1" stop-color="#b88bce"/></linearGradient></defs>
+<circle fill="none" cx="37" cy="34" r="21" stroke="url(#metal)" stroke-width="5"/>
+<circle fill="none" cx="37" cy="34" r="6" stroke="#a079b3" stroke-width="4"/>
+<g transform="rotate(0 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(45 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(90 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(135 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(180 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(225 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(270 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<g transform="rotate(315 37 34)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M34 14H40L38 25H36Z"/>
+</g>
+<path fill="#a079b3" fill-rule="evenodd" d="M5 17H20L14 22H10ZM2 29H13L12 34H6ZM5 41H13L16 46H9Z"/>
+</svg>

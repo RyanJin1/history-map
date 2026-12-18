@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>秦朝 · 一统玺</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#dce2e5"/><stop offset=".52" stop-color="#b9c3ca"/><stop offset="1" stop-color="#9cabb4"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M9 23H55V54L32 60 9 54ZM15 29V50L32 54 49 50V29Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M31 6 18 9 10 19H21L23 14 29 13 26 20H31Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M31 6 18 9 10 19H21L23 14 29 13 26 20H31Z"/>
+</g>
+<path fill="#88959d" fill-rule="evenodd" d="M19 32H45V37H35V50L29 49V37H19ZM19 40H25V47H19ZM39 40H45V47H39Z"/>
+</svg>

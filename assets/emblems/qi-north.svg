@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>北齐 · 群峰</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#e8dac6"/><stop offset=".52" stop-color="#d0b48b"/><stop offset="1" stop-color="#bd955b"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 45 19 19 23 26 12 45ZM14 45 32 7 50 45H42L32 23 22 45ZM52 45 41 26 45 19 61 45Z"/>
+<path fill="#a4824f" fill-rule="evenodd" d="M32 32 39 45H25ZM6 49H58L32 59Z"/>
+</svg>

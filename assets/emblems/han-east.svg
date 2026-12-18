@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>东汉 · 望阙</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#ebd5c1"/><stop offset=".52" stop-color="#d6a981"/><stop offset="1" stop-color="#c5864d"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 23 12 20 18 11 25 20 30 23 28 26H6ZM10 29H26V35H10ZM12 38H24L27 53H8ZM5 55H30V59H5Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 23 12 20 18 11 25 20 30 23 28 26H6ZM10 29H26V35H10ZM12 38H24L27 53H8ZM5 55H30V59H5Z"/>
+</g>
+<circle cx="32" cy="10" r="6" fill="#ab7543"/>
+<path fill="#ab7543" fill-rule="evenodd" d="M29 35H35V52H29Z"/>
+</svg>

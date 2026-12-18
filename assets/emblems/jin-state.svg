@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>晋国 · 编钟</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#ded3eb"/><stop offset=".52" stop-color="#bca6d6"/><stop offset="1" stop-color="#a182c5"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M29 5H35V15H29ZM24 11H40V16H24ZM17 19Q32 14 47 19L50 40 57 51 48 57Q32 47 16 57L7 51 14 40ZM21 23 18 43 15 49Q32 41 49 49L46 43 43 23Q32 20 21 23Z"/>
+<circle cx="25" cy="29" r="2.5" fill="#dcd1ea"/>
+<circle cx="24" cy="37" r="2.5" fill="#b9a2d4"/>
+<g transform="translate(64 0) scale(-1 1)">
+<circle cx="25" cy="29" r="2.5" fill="#dcd1ea"/>
+<circle cx="24" cy="37" r="2.5" fill="#b9a2d4"/>
+</g>
+<path fill="#8c71ab" fill-rule="evenodd" d="M30 25H34V42H30ZM32 51 36 57 32 61 28 57Z"/>
+</svg>

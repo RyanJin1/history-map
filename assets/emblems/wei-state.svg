@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>魏国 · 河山双阙</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f5e3c1"/><stop offset=".52" stop-color="#eac781"/><stop offset="1" stop-color="#e2b04d"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 18 17 9 28 18V22H4ZM9 25H25V39L20 42V30H15V45L6 49Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 18 17 9 28 18V22H4ZM9 25H25V39L20 42V30H15V45L6 49Z"/>
+</g>
+<path fill="#c59943" fill-rule="evenodd" d="M32 17 36 22 32 27 28 22Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M5 54Q26 50 32 34Q39 49 60 54Q45 56 32 45Q20 56 5 54M32 50 41 58H23Z"/>
+</svg>

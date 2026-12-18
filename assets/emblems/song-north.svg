@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>北宋 · 汴河画卷</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c8e0ee"/><stop offset=".52" stop-color="#8fc1dd"/><stop offset="1" stop-color="#61a7cf"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M5 10H14V54H5ZM17 13H32V18H17ZM17 46H32V51H17Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M5 10H14V54H5ZM17 13H32V18H17ZM17 46H32V51H17Z"/>
+</g>
+<path fill="url(#metal)" fill-rule="evenodd" d="M16 42 30 22 38 33 43 28 49 42 43 41 42 37 37 41 30 31 23 42Z"/>
+<circle cx="42" cy="24" r="4" fill="#5491b4"/>
+</svg>

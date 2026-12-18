@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>清 · 海水江崖</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f1e2bf"/><stop offset=".52" stop-color="#e2c47d"/><stop offset="1" stop-color="#d6ac48"/></linearGradient></defs>
+<circle fill="none" cx="32" cy="14" r="8" stroke="url(#metal)" stroke-width="3"/>
+<circle cx="32" cy="14" r="4" fill="#ba963f"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M11 42 20 26 24 32 32 24 40 32 44 26 53 42 43 37 40 42 32 32 24 42 21 37Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 36Q9 51 23 44Q28 43 31 48Q11 59 3 36M13 53Q23 56 31 51V60Q19 59 13 53Z"/>
+<path fill="#ba963f" fill-rule="evenodd" d="M6 19 19 14 17 23Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 36Q9 51 23 44Q28 43 31 48Q11 59 3 36M13 53Q23 56 31 51V60Q19 59 13 53Z"/>
+<path fill="#ba963f" fill-rule="evenodd" d="M6 19 19 14 17 23Z"/>
+</g>
+</svg>

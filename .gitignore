@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+offline/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+/public/
+.impeccable/shots/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log

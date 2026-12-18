@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>燕国 · 剪尾燕</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c4e6e4"/><stop offset=".52" stop-color="#86cdc8"/><stop offset="1" stop-color="#55b9b1"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 9Q16 10 29 24L32 17 37 21 36 26Q48 12 61 10L51 27 38 34 37 41 50 59 32 48 14 59 27 41 26 35 12 27Z"/>
+<path fill="#4aa19a" fill-rule="evenodd" d="M8 30 23 38 17 41Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="#4aa19a" fill-rule="evenodd" d="M8 30 23 38 17 41Z"/>
+</g>
+<circle cx="32" cy="9" r="4" fill="#4aa19a"/>
+</svg>

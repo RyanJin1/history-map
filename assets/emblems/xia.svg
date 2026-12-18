@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>夏 · 山川疏流</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c2e0df"/><stop offset=".52" stop-color="#83c1be"/><stop offset="1" stop-color="#51a7a4"/></linearGradient></defs>
+<circle cx="32" cy="10" r="5" fill="#46918f"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 36 20 12 31 28 27 33 20 22 9 38ZM31 31 45 13 61 36 54 37 45 23 35 35Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 42Q16 33 32 38T60 39Q52 50 31 44T4 42M10 50Q18 44 32 48T54 49Q44 57 32 53T10 50"/>
+<path fill="#46918f" fill-rule="evenodd" d="M21 56Q28 54 40 58Q32 63 21 56"/>
+</svg>

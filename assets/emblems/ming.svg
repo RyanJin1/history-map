@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>明 · 日月凌云</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f2c5bf"/><stop offset=".52" stop-color="#e4887d"/><stop offset="1" stop-color="#d95848"/></linearGradient></defs>
+<circle cx="24" cy="22" r="12" fill="#f1c1bb"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M37 5Q52 23 30 37Q50 39 52 24Q54 9 37 5Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 47Q5 35 16 35L23 40H18Q12 40 11 44H37C50 44 47 33 57 34Q53 36 53 42Q51 49 40 49H5ZM18 53H45Q37 62 18 53Z"/>
+<path fill="#bd4d3f" fill-rule="evenodd" d="M26 10 23 18H18L24 22 22 29 28 21 33 20 27 17Z"/>
+</svg>
