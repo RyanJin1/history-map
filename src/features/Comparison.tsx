@@ -1,3 +1,4 @@
+import styles from './Comparison.module.css'
 import type { PairScene } from '../engine/types'
 import { useRef, useMemo, useState, type PointerEvent } from 'react'
 import { useStore } from 'zustand'
@@ -51,7 +52,7 @@ function Editor({
   const value = choices.find((a) => a.key === key)?.key ?? choices[0]?.key ?? ''
   return (
     <form
-      className="compare-edit"
+      className={styles.compareEdit}
       onSubmit={(e) => {
         e.preventDefault()
         if (valid) apply(year, value)
@@ -76,7 +77,7 @@ function Editor({
           ))}
         </select>
       </label>
-      <div className="date-edit">
+      <div className={styles.dateEdit}>
         <label>
           纪年
           <select name="calendar" value={sign} onChange={(e) => setSign(+e.target.value)}>
@@ -108,7 +109,7 @@ function Editor({
           ))}
         </select>
       </label>
-      <div className="stage-hint">
+      <div className={styles.stageHint}>
         {!valid
           ? '请输入前 2070 年至 1949 年之间的年份，跳过 0 年。'
           : year < -403
@@ -180,11 +181,13 @@ export function Comparison({
   scene,
   atlas,
   store,
+  controls,
   previewSplit,
 }: {
   scene: PairScene
   atlas: Atlas
   store: AtlasStore
+  controls: import('../engine/types').MapControls
   previewSplit: (value: number) => void
 }) {
   const { sides, overlay, split } = scene
@@ -214,7 +217,7 @@ export function Comparison({
       y = yearIndex(side.y)
     return (
       <div
-        className={'compare-side ' + (i ? 'right-side' : 'left-side')}
+        className={styles.compareSide + ' ' + (i ? styles.rightSide : styles.leftSide)}
         style={css({ '--part': (100 * (y - min)) / (max - min || 1) + '%' })}
       >
         <button
@@ -243,9 +246,10 @@ export function Comparison({
     )
   }
   return (
-    <section id="compareView" aria-label="跨朝代疆域对比">
+    <section id="compareView" className={styles.compareView} aria-label="跨朝代疆域对比">
       <div
         id="divider"
+        className={styles.divider}
         tabIndex={0}
         role="slider"
         aria-label="分屏位置"
@@ -253,7 +257,7 @@ export function Comparison({
         aria-valuemax={100}
         aria-valuenow={Math.round(split)}
         hidden={overlay}
-        style={{ left: split + '%' }}
+        style={css({ left: split + '%', height: controls.dividerHeight, '--handle': controls.handle + 'px' })}
         onPointerDown={(e) => {
           if (e.button === 0) {
             e.currentTarget.setPointerCapture(e.pointerId)
@@ -292,10 +296,11 @@ export function Comparison({
           </svg>
         </span>
       </div>
-      <div id="compareSides">
+      <div id="compareSides" className={styles.compareSides}>
         {control(0)}
         <button
           id="swap"
+          className={styles.swap}
           aria-label="交换左右政权"
           title="交换左右政权"
           onClick={() => {
@@ -307,29 +312,30 @@ export function Comparison({
         </button>
         {control(1)}
       </div>
-      <div id="overlapKey" hidden={!overlay}>
+      <div id="overlapKey" className={styles.overlapKey} hidden={!overlay}>
         <span>{only(a, '左侧')}</span>
         <span>{common ? '共有约 ' + displayArea(common) : '无重合'}</span>
         <span>{only(b, '右侧')}</span>
       </div>
-      <div className="paper" id="comparisonData">
+      <div className={'paper ' + styles.comparisonData} id="comparisonData">
         <button
           id="compareNotes"
+          className={styles.compareNotes}
           title="数据与口径说明"
           aria-label="数据与口径说明"
           onClick={() => setPanel('notes')}
         >
           <Icon name="help" />
         </button>
-        <div id="compareTable">
-          <div className="compare-row compare-head">
+        <div id="compareTable" className={styles.compareTable}>
+          <div className={styles.compareRow + ' ' + styles.compareHead}>
             {['政权', '都城', '图示面积', '人口', '起讫年代'].map((k) => (
               <span key={k}>{k}</span>
             ))}
           </div>
           {sides.map((s, i) => (
             <div
-              className={'compare-row ' + (i ? 'right-side' : 'left-side')}
+              className={styles.compareRow + ' ' + (i ? styles.rightSide : styles.leftSide)}
               title={s.name + ' · ' + compareDate(s.y)}
               key={i}
             >
@@ -359,7 +365,7 @@ export function Comparison({
           {panel === 'notes' ? (
             <Notes sides={sides} common={common} />
           ) : (
-            <div className={panel ? 'right-side' : 'left-side'}>
+            <div className={panel ? styles.rightSide : styles.leftSide}>
               <Editor
                 atlas={atlas}
                 side={sides[panel]}

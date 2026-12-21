@@ -1,51 +1,15 @@
 import { clamp } from '../domain/types'
-import { loadAsset } from '../data/loader'
-// The grid is packaged as a data URL so the atlas also works from file://.
-export let elevationGrid
-let gridRequest
-function loadElevationGrid(src) {
-  const img = new Image()
-  img.src = src
-  return img.decode().then(() => {
-    const canvas = document.createElement('canvas')
-    const { width, height } = img
-    canvas.width = width
-    canvas.height = height
-    const c = canvas.getContext('2d')
-    c.drawImage(img, 0, 0)
-    const { data } = c.getImageData(0, 0, width, height)
-    const metres = new Int16Array(width * height)
-    for (let i = 0; i < metres.length; i++) metres[i] = Math.round((data[i * 4] / 255) ** 2 * 8500 - 200)
-    const smooth = metres.slice(),
-      temp = new Int16Array(metres.length)
-    // Blur only the vertical displacement at atlas scale. Sampling still
-    // uses the original grid, including narrow valleys and steep ridges.
-    for (let pass = 0; pass < 2; pass++) {
-      for (let i = 0; i < smooth.length; i++) {
-        const x = i % width
-        temp[i] =
-          x < 2 || x >= width - 2
-            ? smooth[i]
-            : (smooth[i - 2] + smooth[i - 1] + smooth[i] + smooth[i + 1] + smooth[i + 2]) / 5
-      }
-      for (let i = width * 2; i < smooth.length - width * 2; i++) {
-        smooth[i] =
-          (temp[i - 2 * width] + temp[i - width] + temp[i] + temp[i + width] + temp[i + 2 * width]) / 5
-      }
-    }
-    elevationGrid = { metres, smooth, width, height }
-  })
+import type { ElevationGrid } from '../data/elevation'
+import type { ReliefState } from './reliefTypes'
+export type TerrainSample = { x: number; y: number; lon: number; lat: number; height: number }
+export type TerrainSurface = {
+  surface: HTMLCanvasElement
+  rows: Uint16Array
+  altitudes: Int16Array
+  ratio: number
+  inv: DOMMatrix
 }
-export function requestElevation() {
-  return (gridRequest ??= loadAsset('assets/height-grid.js')
-    .then(loadElevationGrid)
-    .catch((error) => {
-      gridRequest = null
-      throw error
-    }))
-}
-
-const elevationStops = [
+export const elevationStops: [number, string][] = [
   [0, '#193845'],
   [200, '#30665f'],
   [500, '#577d63'],
@@ -67,34 +31,25 @@ for (let i = 1; i < elevationStops.length; i++) {
       elevationRamp[3 * z + channel] = Math.round(from + ((to - from) * (z - lo)) / (hi - lo))
   }
 }
-export function terrainLegend() {
-  const ramp = elevationStops.map(([value, color]) => color + ' ' + Math.sqrt(value / 6500) * 100 + '%')
-  return (
-    '<div class="elevation-key" hidden><div style="background:linear-gradient(90deg,' +
-    ramp.join(',') +
-    ')"></div>' +
-    [0, 500, 2000, 4000, 6500]
-      .map(
-        (z) =>
-          '<span style="left:' + Math.sqrt(z / 6500) * 100 + '%">' + (z === 6500 ? '6500 m' : z) + '</span>',
-      )
-      .join('') +
-    '</div>'
-  )
-}
-
 // Rasterize the same clipped footprint and time-filtered waterways used by
 // the atlas. Project each screen column from back to front, retaining the
 // original ground row for hit-testing even where a ridge hides a valley.
-export function terrainSurface(state, matrix, scale, lift) {
-  const { w, h, face, area, terrainSheet, waterways, year } = state
+export function terrainSurface(
+  state: ReliefState,
+  matrix: DOMMatrix,
+  scale: number,
+  lift: number,
+  elevationGrid: ElevationGrid,
+  face: Path2D,
+) {
+  const { w, h, area, terrainSheet, waterways, year } = state
   const ratio = Math.min(state.dpr, state.dragging ? 0.85 : 1.8, Math.sqrt(1400000 / (w * h)))
   const width = Math.ceil(w * ratio),
     height = Math.ceil(h * ratio)
   const surface = document.createElement('canvas')
   surface.width = width
   surface.height = height
-  const c = surface.getContext('2d', { willReadFrequently: true })
+  const c = surface.getContext('2d', { willReadFrequently: true })!
   c.save()
   c.scale(ratio, ratio)
   c.clip(face, 'evenodd')
@@ -102,7 +57,7 @@ export function terrainSurface(state, matrix, scale, lift) {
   c.fillRect(0, 0, w, h)
   c.save()
   c.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f)
-  if (terrainSheet.naturalWidth) {
+  if (terrainSheet?.naturalWidth) {
     c.save()
     c.scale(1, -1)
     c.drawImage(terrainSheet, 58, -65, 100, 62)
@@ -134,7 +89,7 @@ export function terrainSurface(state, matrix, scale, lift) {
     dy = (-20 * inv.b) / ratio
   const accent = area.ink
     .slice(1)
-    .match(/../g)
+    .match(/../g)!
     .map((v) => parseInt(v, 16))
   for (let y = 0; y < height; y++) {
     let gx = 20 * (inv.e - 57 + (inv.c * (y + 0.5)) / ratio) + dx * 0.5
@@ -188,18 +143,22 @@ export function terrainSurface(state, matrix, scale, lift) {
   c.putImageData(image, 0, 0)
   return { surface, rows, altitudes, ratio, inv }
 }
-export function terrainSample(state, x, y) {
-  const t = state.terrain
+type SamplingGrid = Pick<TerrainSurface, 'rows' | 'altitudes' | 'ratio'> & {
+  surface: { width: number; height: number }
+  inv: { transformPoint(point: { x: number; y: number }): { x: number; y: number } }
+}
+export function terrainSample(t: SamplingGrid | null, x: number, y: number) {
   if (!t) return null
   const col = Math.floor(x * t.ratio),
     row = Math.floor(y * t.ratio)
+  if (col < 0 || col >= t.surface.width || row < 0 || row >= t.surface.height) return null
   const width = t.surface.width,
     ground = t.rows[row * width + col] - 1
   if (!(ground >= 0)) return null
   const point = t.inv.transformPoint({ x: (col + 0.5) / t.ratio, y: (ground + 0.5) / t.ratio })
   return { x, y, lon: point.x, lat: point.y, height: t.altitudes[ground * width + col] }
 }
-export function markTerrain(c, sample) {
+export function markTerrain(c: CanvasRenderingContext2D, sample: TerrainSample | null) {
   if (!sample) return
   const { x, y } = sample
   c.save()

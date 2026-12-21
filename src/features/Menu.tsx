@@ -1,3 +1,4 @@
+import styles from './Menu.module.css'
 import { useLayoutEffect, useRef } from 'react'
 import { useStore } from 'zustand'
 import { clamp } from '../domain/types'
@@ -21,7 +22,7 @@ export function Menu({ name, store, close }: { name: MenuName; store: AtlasStore
     menu.style.left = clamp(rect.right - menu.offsetWidth, 10, innerWidth - menu.offsetWidth - 10) + 'px'
     const top = name === 'speed' ? rect.top - menu.offsetHeight - 10 : rect.bottom + 10
     menu.style.top = clamp(top, 8, innerHeight - menu.offsetHeight - 8) + 'px'
-    ;(menu.querySelector<HTMLElement>('.checked') ?? menu.querySelector('button'))?.focus({
+    ;(menu.querySelector<HTMLElement>('[aria-pressed=true]') ?? menu.querySelector('button'))?.focus({
       preventScroll: true,
     })
   }, [name])
@@ -40,7 +41,7 @@ export function Menu({ name, store, close }: { name: MenuName; store: AtlasStore
   return (
     <section
       ref={ref}
-      className="paper"
+      className={'paper ' + styles.menu}
       id="menu"
       aria-label="选项"
       data-owner={name}
@@ -61,7 +62,7 @@ export function Menu({ name, store, close }: { name: MenuName; store: AtlasStore
       }}
     >
       {items.map(([label, on, run]) => (
-        <button key={label} className={on ? 'checked' : ''} aria-pressed={on} onClick={run}>
+        <button key={label} className={on ? styles.checked : ''} aria-pressed={on} onClick={run}>
           {label}
           {name === 'speed' ? on && <Icon name="check" size={16} /> : <span />}
         </button>

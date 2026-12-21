@@ -1,3 +1,4 @@
+import styles from './Panels.module.css'
 import type { CSSProperties, ReactNode } from 'react'
 import { useLayoutEffect, useRef } from 'react'
 import { icons } from './icons'
@@ -37,11 +38,12 @@ export function Dialog({
     const node = dialog.current!
     node.showModal()
     node.querySelector<HTMLElement>('input:not([type=range]),select')?.focus()
-    node.querySelector('.active,[aria-pressed=true]')?.scrollIntoView({ block: 'center' })
+    node.querySelector('.' + styles.active + ',[aria-pressed=true]')?.scrollIntoView({ block: 'center' })
     return () => node.close()
   }, [])
   return (
     <dialog
+      className={styles.dialog}
       style={{ pointerEvents: 'auto' }}
       ref={dialog}
       aria-labelledby="panel-title"
@@ -50,13 +52,15 @@ export function Dialog({
         if (e.target === e.currentTarget) close()
       }}
     >
-      <div className="dialogTitle">
+      <div className={styles.dialogTitle}>
         <strong id="panel-title">{title}</strong>
         <button title="关闭" aria-label="关闭" onClick={close}>
           <Icon name="close" />
         </button>
       </div>
-      <div id="content">{children}</div>
+      <div id="content" className={styles.content}>
+        {children}
+      </div>
     </dialog>
   )
 }

@@ -26,11 +26,3 @@ export const icons = {
   prev: '<path fill="currentColor" d="M18 5v14l-10-7zM5 5v14"/>',
   next: '<path fill="currentColor" d="M6 5v14l10-7zM19 5v14"/>',
 }
-export const icon = (key: keyof typeof icons, size = 20) =>
-  '<svg aria-hidden="true" width="' +
-  size +
-  '" height="' +
-  size +
-  '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">' +
-  icons[key] +
-  '</svg>'

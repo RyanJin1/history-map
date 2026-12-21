@@ -1,0 +1,416 @@
+.compareView {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.compareView :is(button, input, [tabindex], [id='comparisonData']) {
+  pointer-events: auto;
+}
+.compareSides {
+  display: flex;
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  justify-content: space-between;
+  align-items: center;
+}
+.leftSide {
+  --side: #84b6f0;
+}
+.rightSide {
+  --side: #e7888e;
+}
+.compareSide {
+  width: clamp(210px, 21vw, 300px);
+  background: #0b0b0eee;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--side) 40%, transparent);
+  box-shadow: 0 4px 20px #0006;
+}
+.compareSide:focus-within,
+.compareSide:hover {
+  border-color: var(--side);
+}
+.compareSide button {
+  width: 100%;
+  padding: 10px 16px 6px;
+  gap: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  color: var(--side);
+}
+.compareSide button span {
+  min-width: 0;
+}
+.compareSide button strong {
+  font:
+    27px/1.1 Brush,
+    var(--serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  color: color-mix(in srgb, var(--side) 45%, white);
+}
+.compareSide button small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.compareSide button svg {
+  margin-left: auto;
+}
+.compareSide input {
+  display: block;
+  appearance: none;
+  margin: 0 14px;
+  width: calc(100% - 28px);
+  height: 23px;
+  background: none;
+  accent-color: var(--side);
+  cursor: ew-resize;
+  touch-action: none;
+}
+.compareSide input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--side) var(--part), #ffffff29 var(--part));
+}
+.compareSide input::-webkit-slider-thumb {
+  appearance: none;
+  background: #110f12;
+  border: 2px solid var(--side);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--side) 55%, transparent);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: -5px;
+}
+.compareSide input::-moz-range-track {
+  height: 2px;
+  background: #ffffff40;
+}
+.compareSide input::-moz-range-thumb {
+  background: var(--side);
+  border: none;
+  width: 12px;
+  height: 12px;
+}
+.compareSide input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.swap,
+.divider span {
+  background: #110e12;
+  border: 1px solid #79535a;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #0009;
+  color: #f5d0d3;
+}
+.swap:hover,
+.divider:hover span {
+  border-color: #df919a;
+  box-shadow: 0 0 14px #ab526b4a;
+}
+.divider {
+  position: absolute;
+  width: 38px;
+  top: 0;
+  transform: translateX(-50%);
+  touch-action: none;
+  cursor: ew-resize;
+}
+.divider::before {
+  content: '';
+  position: absolute;
+  width: 1px;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(transparent, #d6b8b9 14%, #eadbdb 82%, transparent);
+  box-shadow: 0 0 9px #d7a0a85c;
+}
+.divider span {
+  position: absolute;
+  top: var(--handle);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.comparisonData {
+  position: absolute;
+  bottom: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  height: var(--foot);
+  padding: 8px 34px 10px;
+}
+.compareNotes {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  width: 32px;
+  height: 32px;
+  color: var(--secondary);
+}
+.compareNotes:hover {
+  color: var(--red);
+}
+.compareTable {
+  height: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-rows: 32px 1fr 1fr;
+  margin: auto;
+}
+.compareRow {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.25fr 1.6fr 1.2fr;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  color: #eee9e9;
+  font-size: 15px;
+  min-width: 0;
+}
+.compareRow + .compareRow {
+  border-top: 1px solid #402a304f;
+}
+.compareHead {
+  font-size: 12px;
+  color: var(--muted);
+}
+.compareRow :is(span, strong) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compareRow strong {
+  color: var(--side);
+  font-size: 16px;
+}
+.compareRow small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 12px;
+}
+.overlapKey {
+  position: absolute;
+  bottom: calc(var(--foot) + var(--gap) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #080709d9;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.overlapKey span::before {
+  display: inline-block;
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #669fe1;
+  margin-right: 6px;
+}
+.overlapKey span:nth-child(2)::before {
+  background: #e2bb6b;
+}
+.overlapKey span:last-child::before {
+  background: #d46c74;
+}
+.compareEdit label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+[id='content'] .compareEdit :is(input, select) {
+  width: 100%;
+  display: block;
+  font:
+    16px -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  color: var(--ink);
+  height: 44px;
+  border-radius: 6px;
+  background: #09090b;
+  border: 1px solid #5e4248;
+  padding: 0 10px;
+  margin: 5px 0 13px;
+}
+[id='content'] .compareEdit :is(input, select):focus {
+  outline: none;
+  border-color: var(--side);
+}
+.dateEdit {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 14px;
+}
+.stageHint {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.compareEdit button {
+  width: 100%;
+  height: 42px;
+  border-radius: 6px;
+  color: var(--side);
+  background: color-mix(in srgb, var(--side) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--side) 50%, transparent);
+}
+@media (max-width: 900px) {
+  .compareTable {
+    grid-template-rows: 25px 1fr 1fr;
+  }
+  .compareRow small {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .compareRow {
+    font-size: 13px;
+  }
+  .comparisonData {
+    padding: 6px 21px;
+  }
+}
+@media (max-width: 760px) {
+  .compareSide {
+    width: min(235px, calc(50% - 23px));
+  }
+  .compareSide button {
+    padding: 8px 9px 0;
+    gap: 6px;
+  }
+  .compareSide button img {
+    width: 27px;
+    height: 27px;
+  }
+  .compareSide button strong {
+    font-size: 21px;
+  }
+  .compareSide button small {
+    font-size: 12px;
+  }
+  .compareSide input {
+    height: 27px;
+    margin: 0 10px;
+    width: calc(100% - 20px);
+  }
+  .swap {
+    width: 34px;
+    height: 34px;
+  }
+  .comparisonData {
+    padding: 7px 6px;
+  }
+  .compareTable {
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr 78px 1fr;
+  }
+  .compareRow {
+    grid-template-columns: 100%;
+    grid-template-rows: 26px 30px 30px 43px 27px;
+    gap: 0;
+    font-size: 13px;
+  }
+  .compareRow + .compareRow {
+    border: 0;
+  }
+  .compareHead {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 12px;
+  }
+  .compareRow strong {
+    font-size: 14px;
+  }
+  .compareNotes {
+    right: 0;
+    top: 1px;
+  }
+  .compareNotes svg {
+    width: 16px;
+  }
+  .overlapKey {
+    gap: 10px;
+    bottom: calc(var(--foot) + var(--gap) + 20px);
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+  .overlapKey span:before {
+    margin-right: 3px;
+  }
+}
+@media (max-width: 350px) {
+  .compareSide button img {
+    display: none;
+  }
+  .compareRow {
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (min-width: 540px) {
+  .compareTable {
+    grid-template-rows: 20px 1fr 1fr;
+    grid-template-columns: 1fr;
+  }
+  .compareRow {
+    grid-template-columns: 0.9fr 0.8fr 1.2fr 1.7fr 1.25fr;
+    grid-template-rows: 1fr;
+    font-size: 12px;
+    gap: 2px;
+  }
+  .compareHead {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 11px;
+  }
+  .compareRow strong {
+    font-size: 13px;
+  }
+  .compareRow small {
+    display: inline;
+    margin-left: 4px;
+    font-size: 10px;
+  }
+  .comparisonData {
+    padding: 2px 18px;
+  }
+  .compareSide {
+    width: 178px;
+  }
+  .compareSide button {
+    padding: 5px 8px 0;
+    gap: 6px;
+  }
+  .compareSide button img {
+    height: 24px;
+    width: 24px;
+  }
+  .compareSide button strong {
+    font-size: 19px;
+    display: inline;
+  }
+  .compareSide button small {
+    display: inline;
+    font-size: 12px;
+    margin-left: 7px;
+  }
+  .overlapKey {
+    bottom: calc(var(--foot) + 12px);
+  }
+}

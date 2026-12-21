@@ -1,3 +1,4 @@
+import styles from './Timeline.module.css'
 import { useLayoutEffect, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { clamp } from '../domain/types'
@@ -163,10 +164,11 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
   }
   let lastX = -Infinity
   return (
-    <footer className="paper">
-      <div id="playbar">
+    <footer className={'paper ' + styles.footer}>
+      <div id="playbar" className={styles.playbar}>
         <button
           id="prev"
+          className={styles.prev}
           title="上一时期"
           aria-label="上一时期"
           disabled={!era.i}
@@ -176,6 +178,7 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
         </button>
         <button
           id="play"
+          className={styles.play}
           title={playing ? '暂停' : '播放'}
           aria-label={playing ? '暂停' : '播放'}
           aria-pressed={playing}
@@ -185,6 +188,7 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
         </button>
         <button
           id="next"
+          className={styles.next}
           title="下一时期"
           aria-label="下一时期"
           disabled={year === 1949}
@@ -192,16 +196,24 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
         >
           <Icon name="next" />
         </button>
-        <button id="speed" aria-controls="menu" aria-expanded={menu} title="播放速度" onClick={toggleSpeed}>
+        <button
+          id="speed"
+          className={styles.speed}
+          aria-controls="menu"
+          aria-expanded={menu}
+          title="播放速度"
+          onClick={toggleSpeed}
+        >
           <span>{speed}×</span>
           <span>
             <Icon name="down" size={13} />
           </span>
         </button>
       </div>
-      <div className="time">
+      <div className={styles.time}>
         <div
           id="scrub"
+          className={styles.scrub}
           ref={scrub}
           tabIndex={0}
           role="slider"
@@ -224,7 +236,7 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
           }}
           onLostPointerCapture={() => onScrub(false)}
         >
-          <div id="ticks">
+          <div id="ticks" className={styles.ticks}>
             {[
               -2070, -1600, -1046, -770, -475, -221, 25, 220, 317, 420, 581, 618, 907, 960, 1127, 1279, 1368,
               1644, 1912, 1949,
@@ -244,15 +256,15 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
               )
             })}
           </div>
-          <div id="line" />
-          <div id="pointer">
+          <div id="line" className={styles.line} />
+          <div id="pointer" className={styles.pointer}>
             <output ref={out} style={css({ '--shift': shift + 'px' })}>
               {compareDate(year)}
             </output>
             <div />
           </div>
         </div>
-        <div id="bands" ref={bands}>
+        <div id="bands" className={styles.bands} ref={bands}>
           {groups.map(([name, i], j) => {
             const length = i === 20 ? 3 : name.length,
               small = groups.length === 9,
@@ -262,7 +274,7 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
             return (
               <button
                 key={i}
-                className={selected === j ? 'on' : ''}
+                className={selected === j ? styles.on : ''}
                 aria-current={selected === j || undefined}
                 aria-label={title}
                 style={css({ '--flex': small ? (wrap ? 2 : length) : 0.65 + 0.43 * length })}

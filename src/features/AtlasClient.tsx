@@ -1,4 +1,5 @@
 'use client'
+import styles from './AtlasClient.module.css'
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from 'zustand'
@@ -6,7 +7,8 @@ import { loadAtlas, type MapData } from '../data/loader'
 import { createAtlasStore, syncLocation } from '../state/atlas'
 import { periodAt, yearIndex, fromIndex } from '../domain/calendar'
 import { phaseAt, areasAt, currentCities } from '../domain/history'
-import type { Engine } from '../engine/types'
+import { MapDetail } from './MapDetail'
+import type { Engine, MapControls, Focus } from '../engine/types'
 import { MapCanvas } from './MapCanvas'
 import { Comparison, useComparison } from './Comparison'
 import { Timeline } from './Timeline'
@@ -45,6 +47,14 @@ function Atlas({ data }: { data: MapData }) {
   const { year, layers, comparing, detail } = useStore(store)
   const comparison = useComparison(atlas, store)
   const engine = useRef<Engine | null>(null)
+  const [controls, onControls] = useState<MapControls>({
+    zoom: 1,
+    kilometres: 0,
+    scaleWidth: 0,
+    dividerHeight: 0,
+    handle: 0,
+  })
+  const [focus, onFocus] = useState<Focus | null>(null)
   const [folded, setFolded] = useState(compact)
   const [hovered, onHover] = useState<number | null>(null)
   const [menu, setMenu] = useState<MenuName | null>(null)
@@ -104,7 +114,8 @@ function Atlas({ data }: { data: MapData }) {
       (e) => {
         const el = e.target as Element
         if (!el.closest('#menu,#layers,#speed')) setMenu(null)
-        if (store.getState().detail && !el.closest('#popup,#map,.row')) store.setState({ detail: null })
+        if (store.getState().detail && !el.closest('#popup,#map,#list button'))
+          store.setState({ detail: null })
       },
       options,
     )
@@ -168,13 +179,13 @@ function Atlas({ data }: { data: MapData }) {
     homeTitle = comparing ? '回到对比全图' : '回到本时期全图'
   const showLegend = layers.都城 || layers.城邑
   return (
-    <div className={comparing ? 'comparing' : ''}>
-      <header>
-        <div className="brand">
+    <div className={comparing ? styles.comparing : ''}>
+      <header className={styles.header}>
+        <div className={styles.brand}>
           <img src="seal.svg" width="40" height="40" alt="" />
           山河纪
         </div>
-        <div id="compareModes" role="group" aria-label="对比视图">
+        <div id="compareModes" className={styles.compareModes} role="group" aria-label="对比视图">
           <button
             id="split"
             aria-pressed={!comparison?.overlay}
@@ -192,9 +203,10 @@ function Atlas({ data }: { data: MapData }) {
             叠加
           </button>
         </div>
-        <nav>
+        <nav className={styles.nav}>
           <button
             id="search"
+            className={styles.search}
             title="搜索朝代、年份或城邑"
             aria-label="搜索朝代、年份或城邑"
             onClick={() => open('搜索')}
@@ -216,7 +228,13 @@ function Atlas({ data }: { data: MapData }) {
             <Icon name="compare" />
             <span>对比</span>
           </button>
-          <button id="exitCompare" title="退出对比" aria-label="退出对比" onClick={() => changeMode(false)}>
+          <button
+            id="exitCompare"
+            className={styles.exitCompare}
+            title="退出对比"
+            aria-label="退出对比"
+            onClick={() => changeMode(false)}
+          >
             <Icon name="close" />
             <span>退出对比</span>
           </button>
@@ -232,16 +250,36 @@ function Atlas({ data }: { data: MapData }) {
             <span>图层</span>
           </button>
           <i />
-          <button id="help" title="地图说明" aria-label="地图说明" onClick={() => open('地图说明')}>
+          <button
+            id="help"
+            className={styles.help}
+            title="地图说明"
+            aria-label="地图说明"
+            onClick={() => open('地图说明')}
+          >
             <Icon name="help" />
           </button>
-          <button id="fullscreen" title={fullTitle} aria-label={fullTitle} onClick={toggleFull}>
+          <button
+            id="fullscreen"
+            className={styles.fullscreen}
+            title={fullTitle}
+            aria-label={fullTitle}
+            onClick={toggleFull}
+          >
             <Icon name={fullscreen ? 'exit' : 'full'} />
           </button>
         </nav>
       </header>
-      <main className={selected != null ? 'inspecting' : ''}>
-        <MapCanvas data={data} store={store} engine={engine} scene={scene} onHover={onHover} />
+      <main className={styles.main + (selected != null ? ' ' + styles.inspecting : '')}>
+        <MapCanvas
+          data={data}
+          store={store}
+          engine={engine}
+          scene={scene}
+          onControls={onControls}
+          onFocus={onFocus}
+          onHover={onHover}
+        />
         <PeriodCard
           year={year}
           phase={phase}
@@ -260,12 +298,25 @@ function Atlas({ data }: { data: MapData }) {
           }}
         />
         <Compass />
-        <div className="tools">
+        <div id="tools" className={styles.tools}>
           <div className="paper">
-            <button id="plus" title="放大" aria-label="放大" onClick={() => engine.current?.zoom(1.32)}>
+            <button
+              id="plus"
+              disabled={controls.zoom >= 10}
+              title="放大"
+              aria-label="放大"
+              onClick={() => engine.current?.zoom(1.32)}
+            >
               <Icon name="plus" />
             </button>
-            <button id="minus" title="缩小" aria-label="缩小" onClick={() => engine.current?.zoom(1 / 1.32)}>
+            <button
+              id="minus"
+              className={styles.minus}
+              disabled={controls.zoom <= 0.65}
+              title="缩小"
+              aria-label="缩小"
+              onClick={() => engine.current?.zoom(1 / 1.32)}
+            >
               <Icon name="minus" />
             </button>
           </div>
@@ -282,21 +333,23 @@ function Atlas({ data }: { data: MapData }) {
             <Icon name="home" />
           </button>
         </div>
-        <div id="legend" className={showLegend ? '' : 'scaleOnly'}>
-          <span id="capitalKey" hidden={!layers.都城}>
+        <div id="legend" className={styles.legend + (showLegend ? '' : ' ' + styles.scaleOnly)}>
+          <span id="capitalKey" className={styles.capitalKey} hidden={!layers.都城}>
             <b>
               <Icon name="capital" size={16} />
             </b>
             都城
           </span>
-          <span id="cityKey" hidden={!layers.城邑}>
+          <span id="cityKey" className={styles.cityKey} hidden={!layers.城邑}>
             <em />
             城邑
           </span>
           <i hidden={!showLegend} />
-          <span id="scale" />
+          <span id="scale" className={styles.scale} style={{ width: controls.scaleWidth }}>
+            {controls.kilometres} 公里
+          </span>
         </div>
-        <div className="credit">
+        <div id="credit" className={styles.credit}>
           <span>{year < -403 ? '推测范围' : year === 1949 ? '沿用1948年轮廓' : '疆域示意'}</span> ·{' '}
           <a
             href="https://github.com/DeanChensj/jiangshan-map"
@@ -307,9 +360,17 @@ function Atlas({ data }: { data: MapData }) {
             江山时序
           </a>
         </div>
-        <div role="region" aria-label="地图详情" id="popup" className="paper" hidden />
+        {detail && focus && (
+          <MapDetail
+            focus={focus}
+            scene={scene}
+            atlas={atlas}
+            close={() => store.setState({ detail: null })}
+          />
+        )}
         {comparison && (
           <Comparison
+            controls={controls}
             previewSplit={(value) => engine.current?.previewSplit(value)}
             scene={comparison}
             atlas={atlas}

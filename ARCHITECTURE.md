@@ -10,7 +10,7 @@
 | --- | --- |
 | `npm run dev` | 启动 Next.js 开发服务 |
 | `npm run check` | 执行严格 TypeScript 检查 |
-| `npm test` | 验证纪年、史料、面积、地图分期和链接状态 |
+| `npm test` | 验证纪年、史料、疆域、城市、相机、地势采样和链接状态 |
 | `npm run build` | 导出网站到 `out/`，并生成双击离线包 |
 | `npm run preview` | 使用 Python 3 预览导出的网站 |
 | `npm run test:e2e` | 对运行中的应用执行桌面和移动端回归，可通过 `ATLAS_URL` 指定其他地址 |
@@ -23,14 +23,32 @@
 
 - [页面入口](src/app/page.tsx) 和 [布局](src/app/layout.tsx) 提供静态外框、样式与元数据。[AtlasClient](src/features/AtlasClient.tsx) 挂载后读取地图和网址，创建独立的 Zustand store。
 - [状态](src/state/atlas.ts) 保存年份、播放、图层、选中对象与对比选择。网址同步保留其他查询参数和锚点。浏览器前进或后退会重新解析选择。离线版读取启动参数，运行时不改写文件地址。
-- [数据加载](src/data/loader.ts) 按需读取本地脚本。数据通过各自的脚本元素传给加载器，避免全局回调和重复注入。基础地图只装载一次，打开地势后才读取高程。早期和 1949 年的补充分期位于 [early.js](src/data/early.js)。
-- [历史查询](src/domain/history.ts)、[纪年换算](src/domain/calendar.ts)、[政权标识](src/domain/polity.ts)、[史料选择](src/domain/statistics.ts) 和 [面积积分](src/domain/geometry.ts) 不依赖 DOM。地图年、疆域阶段和史料年份分开处理。同名政权的归属规则独立于颜色与徽记。
+- [数据加载](src/data/loader.ts) 按需读取本地脚本。数据通过各自的脚本元素传给加载器，避免全局回调和重复注入。基础地图只装载一次，打开地势后才读取高程。早期和 1949 年的补充分期位于 [early.ts](src/data/early.ts)。
+- [历史查询](src/domain/history.ts)、[纪年换算](src/domain/calendar.ts)、[政权标识](src/domain/polity.ts)、[代表城市](src/domain/cities.ts)、[史料选择](src/domain/statistics.ts) 和 [面积积分](src/domain/geometry.ts) 不依赖 DOM。地图年、疆域阶段和史料年份分开处理。同名政权的归属规则独立于颜色与徽记。
 - [时间轴](src/features/Timeline.tsx)、[政权卡片](src/features/PeriodCard.tsx)、[搜索与弹窗](src/features/Panels.tsx) 和 [对比](src/features/Comparison.tsx) 由 React 管理。对比两侧按各自选择派生数据，拖动分隔线直接更新画布，松手后保存位置。
-- [MapCanvas](src/features/MapCanvas.tsx) 负责挂载、更新和销毁[地图实例](src/engine/map.js)。[引擎接口](src/engine/types.ts) 描述场景与事件。相机、路径缓存、手势和帧调度留在实例内部。对比、海岸线、立体图、地势和城市标注各有独立模块。立体图内部的详情控件仍由 [relief.js](src/engine/relief.js) 在专用的弹层节点内管理。
-- 现有 Canvas 绘制与部分数据文件继续使用 JavaScript。`tsconfig.json` 对 TypeScript 和 TSX 启用严格检查。JavaScript 内部通过浏览器回归覆盖。
+- [地图组件](src/features/MapCanvas.tsx) 挂载、更新和销毁[引擎实例](src/engine/map.ts)。[手势绑定](src/features/mapGestures.ts) 处理鼠标、触控与滚轮。[页面适配器](src/features/mapHost.ts) 测量布局、定位光效画布，把选中对象和控件数值回传给 React。
+- [详情面板](src/features/MapDetail.tsx) 渲染城市信息、人口与兵力、史料出处、地势和代表城市。[useRelief](src/features/useRelief.ts) 管理画布生命周期和异步请求，切换视图或关闭面板后忽略过期结果。[高程加载器](src/data/elevation.ts) 复用同一份格网，失败后可再次点击地势重试。
+
+## 绘图与交互
+
+[引擎接口](src/engine/types.ts) 定义了页面传入的场景、画布、布局和回调。每个实例独立保存视角、路径缓存和动画帧。引擎只绘制画布，通过回调通知页面更新控件。比例尺和分屏手柄等数值未变时，重绘不会触发相应的 React 更新。
+
+| 修改目标 | 代码入口 |
+| --- | --- |
+| 主图投影、缩放和分屏适配 | [相机](src/engine/camera.ts) |
+| 海陆裁切、疆域和地名 | [海岸线](src/engine/coast.ts)、[疆域](src/engine/territories.ts)、[标注](src/engine/labels.ts) |
+| 鼠标高亮、年代切换和对比 | [悬停](src/engine/hover.ts)、[过渡](src/engine/transition.ts)、[分屏与叠加](src/engine/comparison.ts) |
+| 立体疆域和操作 | [投影与绘制](src/engine/relief.ts)、[动画](src/engine/reliefAnimation.ts)、[旋转和点选](src/engine/reliefInteraction.ts) |
+| 立体图上的数据 | [柱状图](src/engine/bars.ts)、[地势与采样](src/engine/terrain.ts)、[城市标注](src/engine/cities.ts) |
+
+## 类型和样式
+
+`src/` 的应用逻辑全部使用 TypeScript 和 TSX，由 [tsconfig.json](tsconfig.json) 开启严格检查。为支持直接打开本地文件，`assets/` 下的地图、海岸线与高程仍采用可由浏览器加载的数据脚本。构建脚本和浏览器测试单独运行。
+
+[全局样式](style.css) 统一字体、颜色、间距、基础控件、面板和减少动态效果的偏好。组件样式放在 `src/features/` 下对应的 `*.module.css` 中。网站由 Next.js 打包，离线版由 esbuild 生成 `offline/app.css`。两种入口共用样式源文件。
 
 ## 链接与交付
 
 [三国](http://127.0.0.1:8108/?year=240) · [汉唐叠加](http://127.0.0.1:8108/?year=240&compare=1&left=-100&right=741&mode=overlay) · [魏蜀分屏](http://127.0.0.1:8108/?compare=1&left=240&leftKey=曹魏&right=240&rightKey=蜀汉&split=45)
 
-网站将 `out/` 作为 HTTP 服务根目录。双击离线版使用 [独立入口](src/offline.tsx) 和 [esbuild 脚本](scripts/offline.mjs)。复制离线版时保留根目录的 `index.html`、`offline/`、`assets/`、`style.css`、`compare.css`、`seal.svg` 和 `SOURCES.md`。请同时保留源代码和许可文件，方便查阅史料及授权说明。
+网站将 `out/` 作为 HTTP 服务根目录。双击离线版使用 [独立入口](src/offline.tsx) 和 [esbuild 脚本](scripts/offline.mjs)。复制离线版时保留根目录的 `index.html`、`offline/`、`assets/`、`style.css`、`seal.svg` 和 `SOURCES.md`。请同时保留源代码和许可文件，方便查阅史料及授权说明。

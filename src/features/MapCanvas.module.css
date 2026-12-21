@@ -1,0 +1,44 @@
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.borderLight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: borderBreath 2.8s ease-in-out infinite alternate;
+}
+@keyframes borderBreath {
+  from {
+    opacity: 0.04;
+  }
+  to {
+    opacity: 0.52;
+  }
+}
+.areaPreview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 90ms ease-out;
+}
+.areaPreview:global(.lit) {
+  opacity: 1;
+  transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aura {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}

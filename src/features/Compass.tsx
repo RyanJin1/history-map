@@ -1,6 +1,7 @@
+import styles from './AtlasClient.module.css'
 export function Compass() {
   return (
-    <div className="compass" aria-hidden="true">
+    <div className={styles.compass} aria-hidden="true">
       <svg viewBox="-40 -56 80 96" width="82" height="96">
         <text y="-38" textAnchor="middle" fontFamily="Georgia,serif" fontSize="15" fill="#e1d5d7">
           N

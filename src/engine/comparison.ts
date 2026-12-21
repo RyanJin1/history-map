@@ -1,14 +1,37 @@
 import { mapPalette } from '../domain/colors'
+import type { Polygon } from '../domain/types'
+import type { Side } from '../domain/history'
+import type { Projection, MapLayout, PairScene } from './types'
+import { fitPair } from './camera'
+import type { createTerritories } from './territories'
 const comparisonColors = ['#669fe1', '#d46c74', '#e2bb6b']
-
-export function createComparison({ $, view, canvas, ctx, X, Y, drawBase, redraw, pathFor, size }) {
-  let comparison
-  function update(next) {
-    const { sides, overlay, split } = next
-    const previous = comparison?.sides
-    const changed = !previous || previous.some((s, i) => s.poly !== sides[i].poly)
-    const swapped = previous && previous[0].poly === sides[1].poly && previous[1].poly === sides[0].poly
-    if (!comparison) comparison = { sheets: [] }
+type DrawSide = Side & { path: Path2D }
+export function createComparison(
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  { view, X, Y }: Projection,
+  drawBase: ReturnType<typeof createTerritories>['drawBase'],
+  redraw: () => void,
+  pathFor: (p: Polygon) => Path2D,
+  size: () => MapLayout,
+) {
+  const comparison: {
+    sides: DrawSide[]
+    sheets: HTMLCanvasElement[]
+    split: number
+    overlay: boolean
+    camera: string | null
+  } = {
+    sides: [],
+    sheets: [],
+    split: 50,
+    overlay: false,
+    camera: null,
+  }
+  function update({ sides, overlay, split }: PairScene) {
+    const previous = comparison.sides
+    const changed = !previous.length || previous.some((s, i) => s.poly !== sides[i].poly)
+    const swapped = previous[0]?.poly === sides[1].poly && previous[1]?.poly === sides[0].poly
     comparison.overlay = overlay
     comparison.split = split
     comparison.sides = sides.map((s) => ({ ...s, path: pathFor(s.poly) }))
@@ -20,42 +43,18 @@ export function createComparison({ $, view, canvas, ctx, X, Y, drawBase, redraw,
     }
   }
   function fitComparison() {
-    const { width } = size()
-    const divider = $('#divider')
-    const [a, b] = comparison.sides
-    const [aw, as, ae, an] = a.poly.bounds,
-      [bw, bs, be, bn] = b.poly.bounds
-    const top = $('#compareSides').offsetHeight + parseFloat(getComputedStyle($('#compareSides')).top) + 6
-    const bottom = $('#comparisonData').offsetTop - 44
-    const room = Math.max(60, bottom - top)
-    view.ox = width / 2
-    view.oy = top + room / 2
-    view.sy =
-      view.z *
-      Math.min(
-        Math.max(100, width - (width < 680 ? 56 : 168)) / (0.876 * (Math.max(ae, be) - Math.min(aw, bw))),
-        room / (Math.max(an, bn) - Math.min(as, bs)),
-      )
-    view.sx = view.sy * 0.876
-    $('#plus').disabled = view.z >= 10
-    $('#minus').disabled = view.z <= 0.65
-    divider.style.setProperty('--handle', view.oy + 'px')
-    divider.style.height = $('#comparisonData').offsetTop - 8 + 'px'
+    fitPair(view, comparison.sides, size(), false)
   }
   function centerComparison() {
-    const [a, b] = comparison.sides.map((s) => s.poly.bounds)
-    view.x = (Math.min(a[0], b[0]) + Math.max(a[2], b[2])) / 2
-    view.y = (Math.min(a[1], b[1]) + Math.max(a[3], b[3])) / 2
-    view.z = 1
-    fitComparison()
+    fitPair(view, comparison.sides, size(), true)
     redraw()
   }
-  function comparisonScene(sides, index) {
+  function comparisonScene(sides: DrawSide[], index: number) {
     const { ratio } = size()
     const sheet = (comparison.sheets[index] ||= document.createElement('canvas'))
     if (sheet.width !== canvas.width) sheet.width = canvas.width
     if (sheet.height !== canvas.height) sheet.height = canvas.height
-    const c = sheet.getContext('2d')
+    const c = sheet.getContext('2d')!
     c.setTransform(ratio, 0, 0, ratio, 0, 0)
     c.lineJoin = 'round'
     const latest = sides.reduce((a, b) => (a.y > b.y ? a : b))
@@ -63,7 +62,7 @@ export function createComparison({ $, view, canvas, ctx, X, Y, drawBase, redraw,
     c.save()
     c.translate(X(0), Y(0))
     c.scale(view.sx, -view.sy)
-    function shape({ path, poly, stage }, color) {
+    function shape({ path, poly, stage }: DrawSide, color: string) {
       const [west, south, east, north] = poly.bounds
       const shade = c.createLinearGradient(west, north, east, south)
       shade.addColorStop(0, color + '55')
@@ -133,17 +132,19 @@ export function createComparison({ $, view, canvas, ctx, X, Y, drawBase, redraw,
     fit: fitComparison,
     center: centerComparison,
     draw: drawComparison,
-    previewSplit(value) {
-      if (comparison) {
+    previewSplit(value: number) {
+      if (comparison.sides.length) {
         comparison.split = value
         redraw()
       }
     },
     invalidate() {
-      if (comparison) comparison.camera = null
+      comparison.camera = null
     },
     clear() {
-      comparison = null
+      comparison.sheets = []
+      comparison.camera = null
+      comparison.sides = []
     },
   }
 }

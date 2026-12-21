@@ -1,3 +1,4 @@
+import styles from './Panels.module.css'
 import { useState } from 'react'
 import { periodAt, eras, pretty, range, validYear, yearName, type Era } from '../domain/calendar'
 import { modernPlace, type Atlas } from '../domain/types'
@@ -70,7 +71,7 @@ function Search({ atlas, go }: { atlas: Atlas; go: Go }) {
       <div>
         {results.length
           ? results.map((r, i) => (
-              <button key={i} className="result" onClick={r.run}>
+              <button key={i} className={styles.result} onClick={r.run}>
                 <span>{r.name}</span>
                 <small>{r.label}</small>
               </button>
@@ -86,7 +87,7 @@ function Gallery({ year }: { year: number }) {
   const [mark, setMark] = useState(periodEmblem(year))
   return (
     <>
-      <div className="showcase" aria-live="polite" style={css({ '--accent': polityColors[mark] })}>
+      <div className={styles.showcase} aria-live="polite" style={css({ '--accent': polityColors[mark] })}>
         <Emblem name={mark} size={112} />
         <strong>
           {mark} · {emblems[mark].motif}
@@ -95,7 +96,7 @@ function Gallery({ year }: { year: number }) {
           下载 SVG
         </a>
       </div>
-      <div className="emblemGrid">
+      <div className={styles.emblemGrid}>
         {Object.keys(emblems).map((name) => (
           <button
             key={name}
@@ -146,7 +147,7 @@ export function Panels({
         events.map(([y, t, site, x, ypos], i) => (
           <button
             key={i}
-            className={'result' + (i === current ? ' active' : '')}
+            className={styles.result + (i === current ? ' ' + styles.active : '')}
             onClick={() => go(y, { title: pretty(y) + ' ' + site, lines: [t], xy: [x, ypos], center: true })}
           >
             <b>{pretty(y)}</b>
@@ -159,7 +160,7 @@ export function Panels({
           <button
             key={e.i}
             style={css({ '--accent': polityColors[periodEmblem(e.focus)] })}
-            className={'result eraResult' + (e === era ? ' active' : '')}
+            className={styles.result + ' ' + styles.eraResult + (e === era ? ' ' + styles.active : '')}
             onClick={() => go(e.focus)}
           >
             <Emblem name={periodEmblem(e.focus)} size={30} />

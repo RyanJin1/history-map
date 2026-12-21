@@ -1,11 +1,14 @@
-export function addEarlyHistory(atlas) {
+import type { Atlas, Phase, Shape } from '../domain/types'
+type EarlyShape = [name: string, tint: string, x: number, y: number, ...ring: number[]]
+type EarlyPlace = [name: string, now: string, x: number, y: number, info: string, capital?: boolean]
+export function addEarlyHistory(atlas: Atlas) {
   // Early dynasties represent cultural cores or major states, with uncertain edges.
-  const early = []
-  function stage(year, key, desc, shapes, places) {
-    const areas = shapes.map(([name, tint, x, y, ...ring], i) => {
+  const early: Phase[] = []
+  function stage(year: number, key: string, desc: string, shapes: EarlyShape[], places: EarlyPlace[]) {
+    const areas = shapes.map<Phase['areas'][number]>(([name, tint, x, y, ...ring], i) => {
       const xs = ring.filter((_, i) => i % 2 === 0),
         ys = ring.filter((_, i) => i % 2)
-      const bounds = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+      const bounds: Shape['bounds'] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
       const area = 0.62 * (bounds[2] - bounds[0]) * (bounds[3] - bounds[1])
       const id = atlas.polys.push({ name, center: [x, y], bounds, area, rings: [ring] }) - 1
       return [id, i ? 'rival' : 'main', tint]
@@ -66,7 +69,7 @@ export function addEarlyHistory(atlas) {
       ['陶寺', '山西襄汾', 111.49, 35.88, '晋南史前大型聚落遗址'],
     ],
   )
-  const shang = [
+  const shang: EarlyShape = [
     '商',
     '#b54434',
     113.7,
@@ -104,7 +107,7 @@ export function addEarlyHistory(atlas) {
     111.29,
     33.86,
   ]
-  const bo = ['郑州商城', '河南郑州', 113.69, 34.75, '商代早期重要都邑遗址']
+  const bo: EarlyPlace = ['郑州商城', '河南郑州', 113.69, 34.75, '商代早期重要都邑遗址']
   stage(
     -1600,
     'shang',
@@ -118,7 +121,10 @@ export function addEarlyHistory(atlas) {
     '约公元前 1300 年，盘庚迁殷。安阳殷墟出土的甲骨文记录了晚商的祭祀与政事。',
     [
       [
-        ...shang.slice(0, 4),
+        shang[0],
+        shang[1],
+        shang[2],
+        shang[3],
         108.7,
         34.52,
         110.6,
@@ -208,7 +214,7 @@ export function addEarlyHistory(atlas) {
       ['临淄', '山东淄博', 118.31, 36.83, '齐国都城'],
     ],
   )
-  const states = [
+  const states: EarlyShape[] = [
     ['周', '#b43f32', 112.4, 34.8, 111.3, 34.7, 112, 35, 113.3, 35.15, 113.42, 34.2, 112.2, 34.1],
     [
       '晋',
@@ -358,7 +364,7 @@ export function addEarlyHistory(atlas) {
       30.23,
     ],
   ]
-  const seats = [
+  const seats: EarlyPlace[] = [
     ['洛邑', '河南洛阳', 112.45, 34.62, '东周王城', true],
     ['临淄', '山东淄博', 118.31, 36.83, '齐都'],
     ['曲阜', '山东曲阜', 116.99, 35.6, '鲁都'],
@@ -412,7 +418,7 @@ export function addEarlyHistory(atlas) {
     year: 1949,
     key: 'prc',
     desc: '10 月 1 日，中华人民共和国中央人民政府在北京宣告成立。图示沿用前一阶段的地理轮廓，不区分当日各方实际控制区。',
-    areas: atlas.phases.at(-1).areas.slice(0, 1),
+    areas: atlas.phases.at(-1)!.areas.slice(0, 1),
     neighbors: [],
   })
   atlas.cities.push({

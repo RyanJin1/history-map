@@ -1,8 +1,8 @@
 // Date spans are independent of the map's sampling years. Select a source
 // per polity because chronologies differ over founding and transition years.
 export const polityDates = (() => {
-  const dates = new Map()
-  function add(title, url, entries) {
+  const dates = new Map<string, { title: string; url: string; years: string }>()
+  function add(title: string, url: string, entries: Record<string, string>) {
     for (const [key, years] of Object.entries(entries)) dates.set(key, { title, url, years })
   }
   add('《中国年表》', 'https://atlas.dezhonger.com/china/', {

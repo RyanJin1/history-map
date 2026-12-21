@@ -1,11 +1,4 @@
-type Gestures = {
-  leave: () => void
-  hover: (x: number, y: number) => void
-  select: (x: number, y: number) => void
-  pan: (dx: number, dy: number) => void
-  zoom: (factor: number, x: number, y: number) => void
-}
-
+import type { Gestures } from '../engine/types'
 export function bindGestures(canvas: HTMLCanvasElement, { leave, hover, select, pan, zoom }: Gestures) {
   const events = new AbortController(),
     options = { signal: events.signal }

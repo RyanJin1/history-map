@@ -8,7 +8,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="zh-CN">
       <head>
         <link rel="stylesheet" href="/style.css" />
-        <link rel="stylesheet" href="/compare.css" />
         <link rel="preload" href="/assets/brush.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>

@@ -1,7 +1,7 @@
 // These are dated observations about a polity, independent of the map geometry.
 // Keep the two series separate: even the same source may use different dates.
 export const records = (() => {
-  const book = (title, page) => ({ title, url: 'https://zh.wikisource.org/wiki/' + page })
+  const book = (title: string, page: string) => ({ title, url: 'https://zh.wikisource.org/wiki/' + page })
   const tong = book('《通典》卷七', '通典/卷007')
   const wen = book('《文献通考》卷十', '文獻通考/卷十')
   const jin = book('《晋书·武帝纪》', '晉書_(維基文庫點校本)/卷003')
@@ -9,9 +9,16 @@ export const records = (() => {
   const songArmy = book('《宋史·兵志一》', '宋史/卷187')
   const ming = book('《明史·户口》', '明史/卷77')
   const qing = book('《清史稿·户口》', '清史稿/卷120/戶口')
-  const food = (volume) =>
+  const food = (volume: string) =>
     book('《古今图书集成·食货典》', '欽定古今圖書集成/經濟彙編/食貨典/第' + volume + '卷')
-  const pop = (year, value, households, source, note = '', label = '登记人口') => ({
+  const pop = (
+    year: number,
+    value: number,
+    households: number | null,
+    source: ReturnType<typeof book>,
+    note = '',
+    label = '登记人口',
+  ) => ({
     year,
     value,
     households,
@@ -19,7 +26,15 @@ export const records = (() => {
     note,
     label,
   })
-  const army = (year, value, label, source, note, date, qualifier = '') => ({
+  const army = (
+    year: number,
+    value: number,
+    label: string,
+    source: ReturnType<typeof book>,
+    note: string,
+    date?: string | null,
+    qualifier = '',
+  ) => ({
     year,
     value,
     label,
@@ -168,23 +183,27 @@ export const records = (() => {
         pop(1077, 30807211, 14245270, song, '熙宁十年所载口数，可能漏计妇孺。'),
         pop(1102, 45324154, 20264307, song, '崇宁元年所载口数，可能漏计妇孺。'),
       ],
-      military: [
-        [968, 976, 378000, '开宝'],
-        [995, 997, 666000, '至道'],
-        [1017, 1021, 912000, '天禧'],
-        [1041, 1048, 1259000, '庆历'],
-      ].map(([year, end, value, reign]) =>
+      military: (
+        [
+          [968, 976, 378000, '开宝'],
+          [995, 997, 666000, '至道'],
+          [1017, 1021, 912000, '天禧'],
+          [1041, 1048, 1259000, '庆历'],
+        ] satisfies [number, number, number, string][]
+      ).map(([year, end, value, reign]) =>
         army(year, value, '在籍兵力', songArmy, reign + '年间兵籍总数，含禁军。', year + '–' + end + '年'),
       ),
     },
     南宋: {
       population: [pop(1223, 28320085, 12670801, food('013'), '嘉定十六年诸路主客户口，可能漏计妇孺。')],
-      military: [
-        [1142, 214500, '余'],
-        [1153, 254540],
-        [1160, 318138],
-        [1167, 323301],
-      ].map(([year, value, qualifier]) =>
+      military: (
+        [
+          [1142, 214500, '余'],
+          [1153, 254540],
+          [1160, 318138],
+          [1167, 323301],
+        ] satisfies [number, number, string?][]
+      ).map(([year, value, qualifier]) =>
         army(
           year,
           value,

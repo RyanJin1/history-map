@@ -13,7 +13,7 @@
 ## 数据和许可
 
 - [江山时序 Jiangshan Atlas](https://github.com/DeanChensj/jiangshan-map) © 2026 DeanChensj。本项目为非官方衍生作品，使用其 GPL-3.0 开放的政权、城邑、大事记与水系数据。上游政权图形源自 [Historical Basemaps](https://github.com/aourednik/historical-basemaps) 并经其修绘。未使用 CHGIS 郡县边界或 DataV 现代省界。
-- 2026-12-14 依据上游 scripts/export_geojson.js 默认导出格式选取前 403 年至 1948 年的 229 个阶段。assets/atlas.js 为页面可直接读取和修改的地理数据。将重复轮廓合并，保留经纬度坐标，按阶段索引政权。周边仅取文字锚点。整理标题、调整新朝起点，改配色、标签位置与部分都城显示规则。前 403 年以前与 1949 年的阶段见 [补充分期](src/data/early.js)。
+- 2026-12-14 依据上游 scripts/export_geojson.js 默认导出格式选取前 403 年至 1948 年的 229 个阶段。assets/atlas.js 为页面可直接读取和修改的地理数据。将重复轮廓合并，保留经纬度坐标，按阶段索引政权。周边仅取文字锚点。整理标题、调整新朝起点，改配色、标签位置与部分都城显示规则。前 403 年以前与 1949 年的阶段见 [补充分期](src/data/early.ts)。
 - 地形和海陆线基于 [Natural Earth](https://www.naturalearthdata.com/downloads/) 1:10m Shaded Relief 及 Land 公共领域数据，裁切为东亚及外围底图并重新配色。默认黑底的海岸轮廓（assets/coast.js）从同一份 Land 数据简化提取，地形图在打开地形图层或立体疆域时加载。等距圆柱投影采用固定横向缩放，比例尺为视图中心纬度附近的近似值。
 - 鸭绿江口至北部湾的海岸线和部分岛屿按阶段采用江山时序中相应的沿海轮廓。底图依次参考 91、280、1759、1946 年的图形，1898 年阶段单独适配。疆域可见时，重叠处只画政权边界。地形晕渲按相同的海陆轮廓裁切。分期仅用于图层对齐，无法反映逐年海陆变迁。
 - 书法字采用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 中文字符子集，© 2018 The Ma Shan Zheng Project Authors，[SIL OFL 1.1](assets/OFL.txt)。
@@ -36,7 +36,7 @@
 
 ### 人口与兵力
 
-[史料表](src/data/records.js) 按政权保存人口、户数、兵力、记录年代、统计范围和出处。点选柱子可读原数，点击下方出处可联网查阅原文。每项独立选取距离地图年份最近的已收录记录，可能早于或晚于地图年份。距离相同时优先较早记录。没有逐年插值，也没有把缺失记录记成零。
+[史料表](src/data/records.ts) 按政权保存人口、户数、兵力、记录年代、统计范围和出处。点选柱子可读原数，点击下方出处可联网查阅原文。每项独立选取距离地图年份最近的已收录记录，可能早于或晚于地图年份。距离相同时优先较早记录。没有逐年插值，也没有把缺失记录记成零。
 
 - 人口多取户籍所载的“口”，登记范围因时代而异。户数单列。军人及家属的登记方式各异，两柱不能直接相加，也不宜据此计算军人占比。
 - 兵力区分兵籍、核定兵额、估数、特定驻军和单次出征人数。例如[蜀汉降魏时的记录](https://zh.wikisource.org/wiki/文獻通考/卷十)列出带甲将士，[清代绿营兵额](https://zh.wikisource.org/zh-hans/清史稿/卷131)仅含绿营。各项口径见柱下标签和详情。
@@ -44,14 +44,14 @@
 
 ### 地势
 
-[地势视图](src/engine/terrain.js) 使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 [Terrarium 高程数据](https://github.com/tilezen/joerd/blob/master/docs/use-service.md)。取第 5 级瓦片，横向编号 21 至 28，纵向编号 9 至 14。将像素值解码为米，双线性重采样到东经 57° 至 146°、北纬 15° 至 61° 的 0.05° 网格，按平方根编码到 [本地数据](assets/height-grid.js)。低于 −200 米的海底数据截断到 −200 米。
+[地势视图](src/engine/terrain.ts) 使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 [Terrarium 高程数据](https://github.com/tilezen/joerd/blob/master/docs/use-service.md)。取第 5 级瓦片，横向编号 21 至 28，纵向编号 9 至 14。将像素值解码为米，双线性重采样到东经 57° 至 146°、北纬 15° 至 61° 的 0.05° 网格，按平方根编码到 [本地数据](assets/height-grid.js)。低于 −200 米的海底数据截断到 −200 米。
 
 - 数据来自现代地形。图中沿用所选年代的疆界和主要水系。海岸、河道和古代地貌可能存在差异。为便于观察，垂直方向经过放大，远景的山体起伏经过平滑处理，点选时仍读取未经此平滑的网格，约数显示到十米。格网分辨率约数公里，无法反映单座山峰的精确高度。
 - [数据署名](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) · Mapzen. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
 
 ### 代表城市
 
-[城市标注](src/engine/cities.js) 从当前年份有效且坐标在所选区域内的地点中，优先选取都城、各时期的代表城市和原始数据中等级较高的地点，兼顾地理分布及标签空间。星号为本图标记的都城。桌面最多显示 8 处，窄屏最多 6 处，较矮的横屏最多 4 处。早期地名可能为遗址。1949 年除北京外的代表城市复用民国时期同名城市的坐标，去掉原有身份与说明。缺少记录的区域保留空缺。
+[城市标注](src/domain/cities.ts) 从当前年份有效且坐标在所选区域内的地点中，优先选取都城、各时期的代表城市和原始数据中等级较高的地点，兼顾地理分布及标签空间。星号为本图标记的都城。桌面最多显示 8 处，窄屏最多 6 处，较矮的横屏最多 4 处。早期地名可能为遗址。1949 年除北京外的代表城市复用民国时期同名城市的坐标，去掉原有身份与说明。缺少记录的区域保留空缺。
 
 ## 跨朝代疆域对比
 
@@ -60,5 +60,5 @@
 - [对比视图](src/features/Comparison.tsx) 采用固定的左右配色，蓝色指左侧，红色指右侧。叠加时金色表示两幅图形的交集。分屏时采用各自时期的示意海岸线，叠加时以所选较晚年份为底图。都护府等单列区域可另选，不自动合入政权主体。
 - 图示面积按 6371 千米半径的球面估算。在各自纬度范围内分为 640 条等纬差窄带，取每条带中线与边界的交点，按奇偶规则确定内部区间。将区间的经度宽度乘以带上下缘的纬度正弦差和半径平方后求和。共有面积仅累加两个区间集合的重叠部分。估数受原图边界简化、阶段选取及采样精度影响。
 - 都城按当年资料和所选轮廓筛选。人口取已有史料中最近的记录，日期随数值展示，点击对比表的说明按钮可查看原数、口径和出处。
-- [起讫年代](src/data/chronology.js) 分别取自[《中国年表》](https://atlas.dezhonger.com/china/)、[《中国历代纪年表》](https://dict.revised.moe.edu.tw/appendix.jsp?ID=21&la=0&powerMode=0)及[《中国历史年代简表》](https://id.china-embassy.gov.cn/zggk/zgjk/200404/t20040421_2343199.htm)。各政权的来源可在表格说明中查看。年表包含中断期，纪年口径可能与地图阶段不同。例如唐的年代范围包含武周时期，清采用入关起算的年表。未收录的政权不从地图反推年代。
+- [起讫年代](src/data/chronology.ts) 分别取自[《中国年表》](https://atlas.dezhonger.com/china/)、[《中国历代纪年表》](https://dict.revised.moe.edu.tw/appendix.jsp?ID=21&la=0&powerMode=0)及[《中国历史年代简表》](https://id.china-embassy.gov.cn/zggk/zgjk/200404/t20040421_2343199.htm)。各政权的来源可在表格说明中查看。年表包含中断期，纪年口径可能与地图阶段不同。例如唐的年代范围包含武周时期，清采用入关起算的年表。未收录的政权不从地图反推年代。
 - 通过本地服务打开时，地址栏记录两侧年份、政权、视图模式和分屏位置，复制网址可在同一部署中恢复对比。

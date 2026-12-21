@@ -1,4 +1,5 @@
-export function pathOf(rings, closed = true) {
+import type { Atlas } from '../domain/types'
+export function pathOf(rings: number[][], closed = true) {
   const path = new Path2D()
   for (const ring of rings) {
     path.moveTo(ring[0], ring[1])
@@ -7,7 +8,7 @@ export function pathOf(rings, closed = true) {
   }
   return path
 }
-export function createCoast(atlas, coastlines) {
+export function createCoast(atlas: Atlas, coastlines: number[][]) {
   const waterways = atlas.water.map(([type, rank, from, to, rings]) => ({
     lake: type === 'lakes',
     rank,
@@ -16,7 +17,7 @@ export function createCoast(atlas, coastlines) {
     path: pathOf(rings, type === 'lakes'),
   }))
   // Split long coastlines so offscreen stretches can be skipped at high zoom.
-  function shoreSegments(lines) {
+  function shoreSegments(lines: number[][]) {
     const segments = []
     for (const line of lines) {
       for (let i = 0; i < line.length - 2; i += 256) {
@@ -36,7 +37,8 @@ export function createCoast(atlas, coastlines) {
   }
   // Replace the modern coast from the Yalu to the Gulf of Tonkin with the
   // actual coastal vertices used by the atlas. Keep all inland borders intact.
-  const pointIndex = (line, x, y) => line.findIndex((v, i) => !(i % 2) && v === x && line[i + 1] === y)
+  const pointIndex = (line: number[], x: number, y: number) =>
+    line.findIndex((v, i) => !(i % 2) && v === x && line[i + 1] === y)
   // The source clips the Eurasian/African landmass into five open arcs at
   // the edge of its extent. Reconnect them only for the terrain clipping path.
   const continent = [7, 2, 3, 4, 6].map((i) => coastlines[i])
@@ -55,17 +57,19 @@ export function createCoast(atlas, coastlines) {
   ])
   const offshore = coastlines.filter((l) => !continent.includes(l) && !replacedIslands.has(l[0] + ',' + l[1]))
   const shore = shoreSegments([...offshore, ...continent.slice(1), northShore, southShore])
-  function referenceRings(year) {
+  function referenceRings(year: number) {
     const stage = atlas.phases.find((s) => s.year === year)
+    if (!stage) throw new Error('缺少海岸线参考阶段 ' + year)
     return atlas.polys[stage.areas[0][0]].rings
   }
-  const shoreCache = new Map()
-  function atlasShore(year) {
+  const shoreCache = new Map<number, { segments: ReturnType<typeof shoreSegments>; land: Path2D }>()
+  function atlasShore(year: number) {
     // The 1898 snapshot uses a separate, simplified coastline.
     const ref = year < 220 ? 91 : year < 1127 ? 280 : year < 1853 ? 1759 : year === 1898 ? 1898 : 1946
-    if (shoreCache.has(ref)) return shoreCache.get(ref)
+    if (shoreCache.has(ref)) return shoreCache.get(ref)!
     const rings = referenceRings(ref)
     const line = rings.find((r) => pointIndex(r, 108.03, 21.55) >= 0)
+    if (!line) throw new Error('海岸线缺少连接点 ' + ref)
     const coast = northShore.slice(-2)
     const end = pointIndex(line, 108.03, 21.55)
     for (let i = pointIndex(line, 124.11, 39.89); i >= end; i -= 2) coast.push(line[i], line[i + 1])
@@ -73,18 +77,19 @@ export function createCoast(atlas, coastlines) {
     const islands = rings.filter((r) => r !== line && r[1] < 36)
     // Some reference territories exclude Taiwan. Always keep the island
     // on the base layer regardless of the selected political boundaries.
-    const taiwan = (r) => pointIndex(r, 120.44, 22.44) >= 0
-    if (!islands.some(taiwan)) islands.push(referenceRings(1759).find(taiwan))
+    const taiwan = (r: number[]) => pointIndex(r, 120.44, 22.44) >= 0
+    if (!islands.some(taiwan)) islands.push(referenceRings(1759).find(taiwan)!)
+    let clip: Path2D | undefined
     const result = {
       segments: shoreSegments([coast, ...islands]),
       // The raster includes a modern shoreline halo. Show only the land
       // inside the same outline used by the vector layer for this period.
       get land() {
-        if (!this.clip) {
+        if (!clip) {
           const outline = northShore.concat(coast, southShore, ...continent.slice(1))
-          this.clip = pathOf([outline, ...offshore, ...islands])
+          clip = pathOf([outline, ...offshore, ...islands])
         }
-        return this.clip
+        return clip
       },
     }
     shoreCache.set(ref, result)
@@ -92,3 +97,5 @@ export function createCoast(atlas, coastlines) {
   }
   return { waterways, shore, atlasShore }
 }
+
+export type Waterways = ReturnType<typeof createCoast>['waterways']

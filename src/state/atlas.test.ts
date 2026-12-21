@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { addEarlyHistory } from '../data/early'
 import type { Atlas } from '../domain/types'
-import { compareSide, areasAt, phaseAt } from '../domain/history'
+import { representativeCities } from '../domain/cities'
+import { contains } from '../domain/geometry'
+import { fitPair, projection } from '../engine/camera'
+import { compareSide, areasAt, phaseAt, currentCities } from '../domain/history'
 import { createAtlasStore, writeLocation, parseLocation } from './atlas'
 
 const raw = readFileSync('assets/atlas.js', 'utf8')
@@ -46,4 +49,53 @@ it('不同实例互不影响，对比链接往返保留主图、未知参数和�
   writeLocation(url, a.getState())
   expect(url.search).toBe('?year=-1&variant=A')
   expect(url.hash).toBe('#map')
+})
+
+it('代表城市在疆域内且不重复，1949 年不会沿用之前的都城标记', () => {
+  for (const [year, name, capital] of [
+    [240, '蜀汉', '成都'],
+    [1949, '中华人民共和国', '北京'],
+  ] as const) {
+    const phase = phaseAt(atlas, year)
+    const area = areasAt(atlas, year).find((a) => a.name === name)!
+    const cities = representativeCities(area, phase, atlas, currentCities(atlas, phase, year))
+    expect(cities.filter((c) => c.capital).map((c) => c.name)).toEqual([capital])
+    expect(cities.every((c) => contains(area.poly, c.xy))).toBe(true)
+    expect(new Set(cities.map((c) => c.name)).size).toBe(cities.length)
+    expect(cities.map((c) => c.name)).toContain(year === 240 ? '汉中' : '上海')
+  }
+})
+
+it('分屏适配包含双方疆域，交换顺序或窗口变化保留用户视角', () => {
+  const sides = [compareSide(atlas, { y: -100, key: '西汉' }), compareSide(atlas, { y: 741, key: '唐' })]
+  const view = { x: 0, y: 0, z: 2, sx: 1, sy: 1, ox: 0, oy: 0 }
+  const layout = {
+    width: 375,
+    height: 812,
+    ratio: 2,
+    bottom: 0,
+    cardRight: 0,
+    cardBottom: 0,
+    compareTop: 140,
+    compareBottom: 600,
+  }
+  fitPair(view, sides, layout, true)
+  const { X, Y } = projection(view)
+  for (const {
+    poly: {
+      bounds: [w, s, e, n],
+    },
+  } of sides) {
+    expect(X(w)).toBeGreaterThan(0)
+    expect(X(e)).toBeLessThan(layout.width)
+    expect(Y(n)).toBeGreaterThan(layout.compareTop)
+    expect(Y(s)).toBeLessThan(layout.compareBottom)
+  }
+  const initial = { ...view }
+  fitPair(view, sides.reverse(), layout, true)
+  expect(view).toEqual(initial)
+  view.z = 2
+  view.x += 1
+  fitPair(view, sides, { ...layout, width: 1200 }, false)
+  expect(view).toMatchObject({ x: initial.x + 1, y: initial.y, z: 2 })
 })

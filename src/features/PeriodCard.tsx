@@ -1,3 +1,4 @@
+import styles from './PeriodCard.module.css'
 import type { Area } from '../domain/history'
 import type { City, Phase } from '../domain/types'
 import { headingFor, periodAt, range } from '../domain/calendar'
@@ -39,13 +40,14 @@ export function PeriodCard({
   return (
     <aside
       id="card"
-      className={'paper' + (folded ? ' fold' : '')}
+      className={'paper ' + styles.card + (folded ? ' ' + styles.folded : '')}
       style={css({ '--accent': polityColors[mark] })}
     >
-      <div className="intro">
+      <div className={styles.intro}>
         <img src="assets/peaks.svg" alt="" />
         <button
           id="fold"
+          className={styles.fold}
           aria-controls="period-detail"
           aria-expanded={!folded}
           title="收起或展开时代信息"
@@ -56,6 +58,7 @@ export function PeriodCard({
         </button>
         <button
           id="emblem"
+          className={styles.emblem}
           aria-haspopup="dialog"
           data-name={mark}
           aria-label={label + '，查看历代徽记'}
@@ -64,13 +67,15 @@ export function PeriodCard({
         >
           <Emblem name={mark} size={54} />
         </button>
-        <h1 className={heading.length === 4 ? 'medium' : heading.length > 4 ? 'long' : ''}>{heading}</h1>
-        <div id="years">
+        <h1 className={heading.length === 4 ? styles.medium : heading.length > 4 ? styles.long : ''}>
+          {heading}
+        </h1>
+        <div id="years" className={styles.years}>
           {heading === '新朝' ? '9—23年' : heading === '楚汉之争' ? '前206—前202年' : range(era)}
         </div>
       </div>
-      <div className="detail" id="period-detail">
-        <div id="list">
+      <div className={styles.detail} id="period-detail">
+        <div id="list" className={styles.list}>
           {main.map((a) => {
             const seat =
               phase.key === 'sanguo'
@@ -89,7 +94,7 @@ export function PeriodCard({
             return (
               <button
                 key={a.id}
-                className={'row' + (hovered === a.id ? ' preview' : '')}
+                className={styles.row + (hovered === a.id ? ' preview' : '')}
                 style={css({ '--accent': a.edge })}
                 aria-current={active === a.id || undefined}
                 aria-label={seat ? a.name + '，都城' + seat : undefined}
@@ -103,7 +108,10 @@ export function PeriodCard({
                 onBlur={() => preview(null)}
                 onClick={() => select(a.id)}
               >
-                <span className={'swatch' + (emblem ? ' marked' : '')} style={css({ '--fill': a.fill })}>
+                <span
+                  className={styles.swatch + (emblem ? ' ' + styles.marked : '')}
+                  style={css({ '--fill': a.fill })}
+                >
                   {emblem && <Emblem name={emblem} size={20} />}
                 </span>
                 <strong>{a.name}</strong>
@@ -118,7 +126,7 @@ export function PeriodCard({
             )
           })}
         </div>
-        <button id="events" onClick={() => open(era.name + ' · 大事记')}>
+        <button id="events" className={styles.events} onClick={() => open(era.name + ' · 大事记')}>
           <Icon name="scroll" />
           大事记
           <span>

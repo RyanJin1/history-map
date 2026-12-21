@@ -1,0 +1,350 @@
+.footer,
+.playbar,
+.bands {
+  display: flex;
+  align-items: center;
+}
+.speed[aria-expanded='true'] {
+  color: var(--red);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+.speed:hover {
+  border-color: var(--line);
+  box-shadow: var(--glow);
+  color: var(--ink);
+}
+.footer {
+  position: absolute;
+  bottom: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  height: var(--foot);
+  gap: 28px;
+  padding: 0 30px 0 22px;
+}
+.playbar {
+  gap: 7px;
+  height: 75px;
+  border-right: 1px solid var(--rule);
+  padding-right: 23px;
+}
+.play {
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  border: 1px solid #aa5861;
+  color: #efb3b8;
+  background: radial-gradient(circle, #221115, #401c22);
+  box-shadow:
+    0 0 17px #8c344038,
+    inset 0 0 9px #ab556033;
+}
+.play:hover,
+.play:focus-visible {
+  border-color: #d0868e;
+  color: #ffe1e2;
+  box-shadow:
+    0 0 18px #a7445066,
+    inset 0 0 18px #a4475366;
+}
+.prev,
+.next {
+  width: 36px;
+  height: 44px;
+  border-radius: 6px;
+}
+.speed {
+  min-height: 34px;
+  font-size: 14px;
+  gap: 4px;
+  margin-left: 3px;
+  padding: 6px 9px;
+  border: 1px solid var(--rim);
+  border-radius: 5px;
+  background: #110e11;
+  font-family: var(--digits);
+  color: var(--secondary);
+}
+.speed span:first-child {
+  min-width: 4ch;
+}
+.time {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.scrub {
+  height: 72px;
+  position: relative;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.line,
+.line:before {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  height: 2px;
+  background: #4b3d42;
+  border-radius: 3px;
+  content: '';
+}
+.line:before {
+  bottom: 0;
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  background: linear-gradient(90deg, #71353e, #b75a63);
+  box-shadow: 0 0 6px #a0465070;
+}
+.ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 13px;
+  bottom: 13px;
+  background: repeating-linear-gradient(90deg, #57474c 0 1px, transparent 1px 10px);
+  background-size: 100% 6px;
+  background-position: 0 bottom;
+  background-repeat: no-repeat;
+}
+.ticks span {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 13px;
+  background: #99787e;
+}
+.ticks b {
+  position: absolute;
+  font: 12px var(--digits);
+  color: var(--muted);
+  bottom: 17px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.pointer {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  transform: translateX(calc(var(--cursor) - 50%));
+  z-index: 1;
+}
+.pointer div {
+  border: 4px solid #31181d;
+  background: #f0b3b8;
+  border-radius: 100%;
+  width: 16px;
+  height: 16px;
+  box-shadow:
+    0 0 0 1px #c46e77,
+    0 0 12px #bd4b5877;
+  transition: box-shadow 0.2s;
+}
+.time output {
+  position: absolute;
+  bottom: 29px;
+  left: 50%;
+  transform: translateX(calc(var(--shift, 0px) - 50%));
+  background: linear-gradient(#27161b, #371b21);
+  color: #f7d2d4;
+  border: 1px solid #9c515a;
+  border-radius: 5px;
+  font-family: var(--digits);
+  white-space: nowrap;
+  padding: 5px 12px 6px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  box-shadow: var(--glow);
+}
+.time output:after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - var(--shift, 0px));
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #a0555f;
+  border-bottom: none;
+}
+.bands {
+  margin: 7px 0 6px;
+  gap: 3px;
+}
+.bands button {
+  font-size: 14px;
+  height: 34px;
+  min-width: 0;
+  flex: var(--flex);
+  color: var(--secondary);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.bands button:hover {
+  color: #eed7d9;
+  background: var(--wash);
+  box-shadow:
+    inset 0 0 0 1px #80414a,
+    0 0 8px #84314222;
+}
+.bands button.on {
+  background: linear-gradient(0deg, #55252e80, #38181f4d);
+  color: #f0b1b6;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 0 10px #8d384328;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #99515d 21%, #76384255 54%, #71354099 80%, transparent);
+}
+.footer::before {
+  top: -1px;
+}
+.playbar {
+  color: var(--secondary);
+}
+.scrub:hover .pointer div,
+.scrub:focus-visible .pointer div {
+  box-shadow:
+    0 0 0 1px #e8a5ad,
+    0 0 17px #b95160aa;
+}
+.play[aria-pressed='true'] {
+  animation: breathe 3.8s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    box-shadow:
+      0 0 17px #a03d4966,
+      inset 0 0 17px #ae53604d;
+  }
+}
+@media (max-width: 1100px) {
+  .footer {
+    gap: 18px;
+    padding: 0 20px 0 14px;
+  }
+  .playbar {
+    gap: 3px;
+    padding-right: 12px;
+  }
+  .bands button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .footer {
+    flex-direction: column-reverse;
+    gap: 0;
+    padding: 5px 12px 8px;
+    justify-content: space-between;
+  }
+  .time {
+    width: 100%;
+    flex: none;
+  }
+  .playbar {
+    height: 42px;
+    gap: 14px;
+    border: 0;
+    padding: 0;
+  }
+  .play {
+    width: 42px;
+    height: 42px;
+  }
+  .scrub {
+    height: 62px;
+  }
+  .bands {
+    gap: 1px;
+    margin: 1px 0 3px;
+  }
+  .bands button {
+    font-size: 12px;
+    height: 36px;
+    line-height: 1.2;
+    white-space: pre;
+  }
+  .speed {
+    font-size: 13px;
+    padding: 4px 8px;
+    margin: 0;
+  }
+  .time output {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  .ticks b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 480px) {
+  .bands button {
+    font-weight: 500;
+  }
+}
+@media (max-width: 370px) {
+  .bands button {
+    font-size: 11px;
+  }
+}
+@media (min-width: 481px) and (max-width: 760px) {
+  .bands button {
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) and (min-width: 640px) {
+  .footer {
+    flex-direction: row;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .time {
+    flex: 1;
+    width: auto;
+  }
+  .playbar {
+    height: 62px;
+    gap: 2px;
+    padding-right: 10px;
+    border-right: 1px solid var(--rule);
+  }
+  .play {
+    width: 39px;
+    height: 39px;
+  }
+  .speed {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .scrub {
+    height: 56px;
+  }
+  .time output {
+    font-size: 12px;
+    padding: 3px 7px;
+    bottom: 26px;
+  }
+  .bands {
+    margin: 2px 0;
+  }
+  .bands button {
+    height: 32px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .bands {
+    gap: 2px;
+  }
+  .bands button {
+    font-size: 12px;
+  }
+}
