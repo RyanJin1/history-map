@@ -25,7 +25,7 @@
 - [状态](src/state/atlas.ts) 保存年份、播放、图层、选中对象与对比选择。网址同步保留其他查询参数和锚点。浏览器前进或后退会重新解析选择。离线版读取启动参数，运行时不改写文件地址。
 - [数据加载](src/data/loader.ts) 按需读取本地脚本。数据通过各自的脚本元素传给加载器，避免全局回调和重复注入。基础地图只装载一次，打开地势后才读取高程。早期和 1949 年的补充分期位于 [early.ts](src/data/early.ts)。
 - [历史查询](src/domain/history.ts)、[纪年换算](src/domain/calendar.ts)、[政权标识](src/domain/polity.ts)、[代表城市](src/domain/cities.ts)、[史料选择](src/domain/statistics.ts) 和 [面积积分](src/domain/geometry.ts) 不依赖 DOM。地图年、疆域阶段和史料年份分开处理。同名政权的归属规则独立于颜色与徽记。
-- [时间轴](src/features/Timeline.tsx)、[政权卡片](src/features/PeriodCard.tsx)、[搜索与弹窗](src/features/Panels.tsx) 和 [对比](src/features/Comparison.tsx) 由 React 管理。对比两侧按各自选择派生数据，拖动分隔线直接更新画布，松手后保存位置。
+- [时间轴](src/features/Timeline.tsx)、[政权卡片](src/features/PeriodCard.tsx)、[搜索与弹窗](src/features/Panels.tsx) 和 [对比](src/features/Comparison.tsx) 由 React 管理。固定参照后，时间轴、播放和搜索共同更新当前政权。初始时地图仍可点选同年的其他政权。对比卡可改选两侧、交换、切换叠加和分屏、查看数据。旧链接的 left 对应参照，right 对应当前年份，结束对比保留当前年。拖动分隔线直接更新画布，松手后保存位置。
 - [地图组件](src/features/MapCanvas.tsx) 挂载、更新和销毁[引擎实例](src/engine/map.ts)。[手势绑定](src/features/mapGestures.ts) 处理鼠标、触控与滚轮。[页面适配器](src/features/mapHost.ts) 测量布局、定位光效画布，把选中对象和控件数值回传给 React。
 - [详情面板](src/features/MapDetail.tsx) 渲染城市信息、人口与兵力、史料出处、地势和代表城市。[useRelief](src/features/useRelief.ts) 管理画布生命周期和异步请求，切换视图或关闭面板后忽略过期结果。[高程加载器](src/data/elevation.ts) 复用同一份格网，失败后可再次点击地势重试。
 
@@ -52,3 +52,13 @@
 [三国](http://127.0.0.1:8108/?year=240) · [汉唐叠加](http://127.0.0.1:8108/?year=240&compare=1&left=-100&right=741&mode=overlay) · [魏蜀分屏](http://127.0.0.1:8108/?compare=1&left=240&leftKey=曹魏&right=240&rightKey=蜀汉&split=45)
 
 网站将 `out/` 作为 HTTP 服务根目录。双击离线版使用 [独立入口](src/offline.tsx) 和 [esbuild 脚本](scripts/offline.mjs)。复制离线版时保留根目录的 `index.html`、`offline/`、`assets/`、`style.css`、`seal.svg` 和 `SOURCES.md`。请同时保留源代码和许可文件，方便查阅史料及授权说明。
+
+## 山河洞察
+
+[洞察入口](src/insights/Insights.tsx) 使用独立的全屏对话框。主图继续保留相机和图层，进入时暂停播放。退出恢复主图，只有点击查看当年地图才调用主图的年份切换。按 Esc 先关闭统计说明或退出沉浸播放，再返回热力图、退出洞察。
+
+- [构建脚本](scripts/insights.mjs) 用同一套补充分期，在构建期将每个多边形按奇偶规则转换成水平格网区间。网站与离线版分别生成 `public/insights.js` 和 `offline/insights.js`。更新格网、Worker 代码或基础数据后，运行 `node scripts/public.mjs` 并刷新开发页。离线版需重新执行 `npm run build:offline`。
+- [后台统计](src/insights/useAnalysis.ts) 首次打开时加载本地数据脚本，通过 Blob 创建 Worker，支持断网和文件协议。时间范围改变时只传分期与政权编号，丢弃过时的计算结果。关闭面板时终止线程。
+- [格网聚合](src/insights/aggregate.ts) 在后台计算归属更替、连续年数、边界、最大政权和重心。[地点查询](src/insights/model.ts) 按原始坐标独立查询政权序列，处理未覆盖年份、都城标记与地层取样。
+- [热力图](src/insights/heat.ts) 用离屏栅格绘制地图与图例。[地层](src/insights/strata.ts) 按需加载 Three.js 透视相机，用 Canvas 路径绘制轮廓、侧壁和点选区域。[堆叠布局](src/insights/stackLayout.ts) 从下到上排列全部记录，选中层附近拉开间隔，密集处只隐藏重叠文字。
+- [地层交互](src/insights/Stack.tsx) 共用地图的指针和触摸手势。滚轮向上浏览较晚的记录，向下浏览较早的记录。[触控板滚动](src/insights/layerScroll.ts) 按相邻事件的间隔累计位移，反向时重置累计量，系统惯性结束后吸附到最近一层。拖动旋转，双击或双指缩放。画布聚焦时用空格播放或暂停，上下换层，左右旋转。

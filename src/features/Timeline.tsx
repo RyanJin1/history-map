@@ -6,6 +6,7 @@ import {
   position,
   yearFor,
   periodAt,
+  range,
   eras,
   compareDate,
   toYear,
@@ -68,7 +69,7 @@ function groupByWidth(available: number): [string, number][] {
     ['元', 17],
     ['明', 18],
     ['清', 19],
-    ['民国', 20],
+    ['近代', 20],
   ]
 }
 
@@ -103,12 +104,13 @@ function usePlayback(store: AtlasStore, playing: boolean) {
 type Props = {
   store: AtlasStore
   menu: boolean
+  toggleCompare: () => void
   toggleSpeed: () => void
   onScrub: (on: boolean) => void
   pick: (name: string, choices: Era[]) => void
 }
-export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
-  const { year, speed, playing, comparing } = useStore(store)
+export function Timeline({ store, menu, toggleSpeed, toggleCompare, onScrub, pick }: Props) {
+  const { year, speed, playing, comparing, comparison } = useStore(store)
   usePlayback(store, playing)
   const era = periodAt(year)
   const scrub = useRef<HTMLDivElement>(null),
@@ -118,7 +120,15 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
   const [width, setWidth] = useState(0)
   const [edges, setEdges] = useState(() => eras.map((e) => e.i / 21))
   const [labelWidth, setLabelWidth] = useState(0)
+  const [hint, setHint] = useState<{ start: number; touch?: boolean } | null>(null)
+  useEffect(() => {
+    if (!hint?.touch) return
+    const timer = window.setTimeout(() => setHint(null), 2000)
+    return () => window.clearTimeout(timer)
+  }, [hint])
   const groups = groupByWidth(width)
+  const hintIndex = groups.findIndex(([, i]) => i === hint?.start)
+  const hintEnd = groups[hintIndex + 1]?.[1] ?? eras.length
   useLayoutEffect(() => {
     const bar = scrub.current!
     const measure = () => setWidth(bar.getBoundingClientRect().width)
@@ -128,7 +138,7 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
     return () => observer.disconnect()
   }, [])
   useLayoutEffect(() => {
-    if (comparing || !width) return
+    if (!width) return
     const rect = scrub.current!.getBoundingClientRect(),
       row = bands.current!
     if (!row.offsetWidth) {
@@ -144,13 +154,17 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
         values[k] = (r.x - rect.x + ((r.width + gap) * (k - i)) / (stop - i)) / rect.width
     })
     setEdges(values)
-  }, [width, groups.length, comparing])
+  }, [width, groups.length])
   useLayoutEffect(() => {
     setLabelWidth(out.current!.offsetWidth)
   }, [year, width, comparing])
   const p = position(edges, year),
     x = p * width
   const shift = clamp(x, labelWidth / 2 - 10, width - labelWidth / 2 + 10) - x
+  const pinned = comparison.sides[0]
+  const pinX = position(edges, pinned.y) * width
+  const pinLabelX = clamp(pinX, 45, width - 45)
+  const showPinLabel = comparing && Math.abs(pinLabelX - x - shift) > labelWidth / 2 + 54
   const selected = groups.findLastIndex(([, i]) => i <= era.i)
   const scrubAt = (clientX: number) => {
     const rect = scrub.current!.getBoundingClientRect()
@@ -209,6 +223,16 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
             <Icon name="down" size={13} />
           </span>
         </button>
+        <button
+          id={comparing ? 'exitCompare' : 'compare'}
+          className={styles.compare}
+          title={comparing ? '结束对比' : '固定当前政权并对比'}
+          aria-label={comparing ? '结束对比' : '跨朝代疆域对比'}
+          onClick={toggleCompare}
+        >
+          <Icon name={comparing ? 'close' : 'compare'} size={16} />
+          <span>{comparing ? '结束对比' : '对比'}</span>
+        </button>
       </div>
       <div className={styles.time}>
         <div
@@ -224,6 +248,7 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
           aria-valuetext={yearName(year) + ' ' + era.name}
           style={css({ '--progress': p, '--cursor': x + 'px' })}
           onPointerDown={(e) => {
+            setHint(null)
             offset.current = (e.target as Element).closest('#pointer')
               ? e.clientX - e.currentTarget.getBoundingClientRect().left - x
               : 0
@@ -247,7 +272,10 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
               return (
                 <span key={y} style={{ left }}>
                   <b
-                    hidden={Math.abs(left - x - shift) < labelWidth / 2 + 24}
+                    hidden={
+                      Math.abs(left - x - shift) < labelWidth / 2 + 24 ||
+                      (showPinLabel && Math.abs(left - pinLabelX) < 64)
+                    }
                     style={{ transform: y === -2070 ? 'none' : y === 1949 ? 'translateX(-100%)' : undefined }}
                   >
                     {visible ? toYear(y) : ''}
@@ -257,6 +285,22 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
             })}
           </div>
           <div id="line" className={styles.line} />
+          {comparing && (
+            <div
+              id="reference"
+              className={styles.reference}
+              style={{ left: pinX }}
+              title={'固定参照 · ' + pinned.key + ' ' + compareDate(pinned.y)}
+            >
+              {showPinLabel && (
+                <span style={{ left: pinLabelX - pinX }}>
+                  <Icon name="pin" size={14} />
+                  {compareDate(pinned.y)}
+                </span>
+              )}
+              <i className={Math.abs(pinX - x) < 15 ? styles.merged : undefined} />
+            </div>
+          )}
           <div id="pointer" className={styles.pointer}>
             <output ref={out} style={css({ '--shift': shift + 'px' })}>
               {compareDate(year)}
@@ -269,26 +313,64 @@ export function Timeline({ store, menu, toggleSpeed, onScrub, pick }: Props) {
             const length = i === 20 ? 3 : name.length,
               small = groups.length === 9,
               wrap = small && width < 352 && length === 4
-            const title = i === 20 && year === 1949 ? '新中国' : name
-            const end = groups[j + 1]?.[1] ?? 21
+            const end = groups[j + 1]?.[1] ?? eras.length
+            const grouped = end - i > 1
             return (
               <button
                 key={i}
                 className={selected === j ? styles.on : ''}
                 aria-current={selected === j || undefined}
-                aria-label={title}
+                aria-label={name}
+                aria-haspopup={grouped ? 'dialog' : undefined}
+                aria-describedby={hintIndex === j ? 'eraHint' : undefined}
                 style={css({ '--flex': small ? (wrap ? 2 : length) : 0.65 + 0.43 * length })}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') setHint({ start: i })
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'touch') setHint(null)
+                }}
+                onPointerDown={(e) => {
+                  if (e.pointerType === 'touch' && !grouped) setHint({ start: i, touch: true })
+                }}
+                onFocus={(e) => {
+                  if (e.currentTarget.matches(':focus-visible')) setHint({ start: i })
+                }}
+                onBlur={() => setHint(null)}
+                onKeyDown={(e) => {
+                  if (hint && e.key === 'Escape') {
+                    e.preventDefault()
+                    setHint(null)
+                  }
+                }}
                 onClick={() => {
-                  if (title === '新中国') store.go(1949)
-                  else if (end - i === 1) store.go(eras[i].focus)
-                  else pick(name, eras.slice(i, end === 21 ? 22 : end))
+                  if (!grouped) return store.go(eras[i].focus)
+                  setHint(null)
+                  pick(name, eras.slice(i, end))
                 }}
               >
-                {wrap ? name.slice(0, 2) + '\n' + name.slice(2) : title}
+                {wrap ? name.slice(0, 2) + '\n' + name.slice(2) : name}
               </button>
             )
           })}
         </div>
+        {hint && hintIndex >= 0 && (
+          <div
+            id="eraHint"
+            role="tooltip"
+            className={styles.eraHint}
+            style={{
+              left: clamp(((edges[hint.start] + (edges[hintEnd] ?? 1)) * width) / 2, 105, width - 105),
+            }}
+          >
+            {eras.slice(hint.start, hintEnd).map((item) => (
+              <div key={item.i}>
+                <span>{item.name}</span>
+                <span>{range(item)}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </footer>
   )

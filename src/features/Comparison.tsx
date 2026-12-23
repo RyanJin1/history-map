@@ -5,17 +5,7 @@ import { useStore } from 'zustand'
 import type { AtlasStore } from '../state/atlas'
 import { clamp, type Atlas } from '../domain/types'
 import { areasAt, compareSide, phaseAt, type Side } from '../domain/history'
-import {
-  compareDate,
-  eras,
-  fromIndex,
-  lastEraYear,
-  periodAt,
-  pretty,
-  range,
-  validYear,
-  yearIndex,
-} from '../domain/calendar'
+import { compareDate, eras, periodAt, pretty, range, validYear } from '../domain/calendar'
 import { measureTerritory, displayArea } from '../domain/geometry'
 import { polityDates } from '../data/chronology'
 import { polityEmblem } from '../domain/emblems'
@@ -131,8 +121,8 @@ function Notes({ sides, common }: { sides: PairScene['sides']; common: number })
     <>
       <h3>图示面积</h3>
       <p>
-        左侧独有约 {displayArea(measureTerritory(a.poly) - common)} · 共有约 {displayArea(common)} ·
-        右侧独有约 {displayArea(measureTerritory(b.poly) - common)}
+        参照独有约 {displayArea(measureTerritory(a.poly) - common)} · 共有约 {displayArea(common)} ·
+        当前独有约 {displayArea(measureTerritory(b.poly) - common)}
       </p>
       <p>
         两侧共用同一比例尺。面积按所选图形的经纬度范围分条估算，叠加时金色为共有范围。都护府等单列区域单独选取。边界为示意，面积只供图内比较。
@@ -190,9 +180,13 @@ export function Comparison({
   controls: import('../engine/types').MapControls
   previewSplit: (value: number) => void
 }) {
-  const { sides, overlay, split } = scene
+  const { sides, overlay, split, picking } = scene
   const [a, b] = sides
-  const [panel, setPanel] = useState<0 | 1 | 'notes' | null>(null)
+  const [panel, setPanel] = useState<0 | 1 | 'data' | null>(null)
+  function open(next: 0 | 1 | 'data') {
+    store.setState({ playing: false })
+    setPanel(next)
+  }
   const common = useMemo(
     () => Math.min(measureTerritory(a.poly, b.poly), measureTerritory(a.poly), measureTerritory(b.poly)),
     [a.poly, b.poly],
@@ -212,41 +206,55 @@ export function Comparison({
     const side = sides[i],
       name = i ? '右侧' : '左侧'
     const emblem = polityEmblem(side.area.name, side.e.name)
-    const min = yearIndex(side.e.start),
-      max = yearIndex(lastEraYear(side.e)),
-      y = yearIndex(side.y)
-    return (
-      <div
-        className={styles.compareSide + ' ' + (i ? styles.rightSide : styles.leftSide)}
-        style={css({ '--part': (100 * (y - min)) / (max - min || 1) + '%' })}
-      >
+    if (picking && i === 1)
+      return (
         <button
+          className={styles.compareSide + ' ' + styles.rightSide + ' ' + styles.choose}
           aria-haspopup="dialog"
-          aria-label={name + ' ' + side.name + ' ' + compareDate(side.y) + '，选择年份与政权'}
-          onClick={() => setPanel(i)}
+          aria-label="选择当前年份与政权"
+          onClick={() => open(1)}
         >
-          {emblem && <Emblem name={emblem} size={40} />}
-          <span>
-            <strong>{side.name}</strong>
-            <small>{compareDate(side.y)}</small>
-          </span>
+          <Icon name="plus" size={22} />
+          <strong>选择政权</strong>
+          <small>{compareDate(side.y)}</small>
           <Icon name="down" size={15} />
         </button>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={y}
-          disabled={min === max}
-          aria-label={name + '年份'}
-          aria-valuetext={compareDate(side.y)}
-          onChange={(e) => store.setSide(i, fromIndex(+e.target.value), side.key)}
-        />
-      </div>
+      )
+    const title = (i ? '当前' : '参照') + ' · ' + side.name + ' ' + compareDate(side.y)
+    return (
+      <button
+        className={styles.compareSide + ' ' + (i ? styles.rightSide : styles.leftSide)}
+        aria-haspopup="dialog"
+        title={title}
+        aria-label={
+          name +
+          ' ' +
+          side.name +
+          ' ' +
+          compareDate(side.y) +
+          '，' +
+          (i ? '当前' : '固定参照') +
+          '，选择年份与政权'
+        }
+        onClick={() => open(i)}
+      >
+        {emblem ? <Emblem name={emblem} size={38} /> : <Icon name="palace" size={28} />}
+        <strong>{side.name}</strong>
+        <small>
+          {!i && <Icon name="pin" size={14} />}
+          {compareDate(side.y)}
+        </small>
+        <Icon name="down" size={15} />
+      </button>
     )
   }
   return (
-    <section id="compareView" className={styles.compareView} aria-label="跨朝代疆域对比">
+    <section
+      id="compareView"
+      data-paired={picking ? undefined : true}
+      className={styles.compareView}
+      aria-label="跨朝代疆域对比"
+    >
       <div
         id="divider"
         className={styles.divider}
@@ -296,74 +304,115 @@ export function Comparison({
           </svg>
         </span>
       </div>
-      <div id="compareSides" className={styles.compareSides}>
+      <aside id="compareSides" className={'paper ' + styles.compareSides}>
+        <div id="compareModes" className={styles.modes} role="group" aria-label="对比视图">
+          <button id="overlay" aria-pressed={overlay} onClick={() => store.compare({ overlay: true })}>
+            <Icon name="overlap" size={17} />
+            叠加
+          </button>
+          <button id="split" aria-pressed={!overlay} onClick={() => store.compare({ overlay: false })}>
+            <Icon name="compare" size={17} />
+            分屏
+          </button>
+          <button
+            id="swap"
+            disabled={picking}
+            className={styles.swap}
+            aria-label="交换左右政权"
+            title="交换参照与当前政权"
+            onClick={() => {
+              const [l, r] = store.getState().comparison.sides
+              store.compare({ sides: [r, l] })
+            }}
+          >
+            <Icon name="swap" size={17} />
+          </button>
+        </div>
         {control(0)}
-        <button
-          id="swap"
-          className={styles.swap}
-          aria-label="交换左右政权"
-          title="交换左右政权"
-          onClick={() => {
-            const [l, r] = store.getState().comparison.sides
-            store.compare({ sides: [r, l] })
-          }}
-        >
-          <Icon name="swap" />
-        </button>
         {control(1)}
-      </div>
-      <div id="overlapKey" className={styles.overlapKey} hidden={!overlay}>
-        <span>{only(a, '左侧')}</span>
-        <span>{common ? '共有约 ' + displayArea(common) : '无重合'}</span>
-        <span>{only(b, '右侧')}</span>
-      </div>
-      <div className={'paper ' + styles.comparisonData} id="comparisonData">
         <button
           id="compareNotes"
-          className={styles.compareNotes}
-          title="数据与口径说明"
-          aria-label="数据与口径说明"
-          onClick={() => setPanel('notes')}
+          disabled={picking}
+          className={styles.dataButton}
+          onClick={() => open('data')}
+          aria-haspopup="dialog"
         >
-          <Icon name="help" />
+          <Icon name="bars" size={17} />
+          对比数据
+          <Icon name="right" size={16} />
         </button>
-        <div id="compareTable" className={styles.compareTable}>
-          <div className={styles.compareRow + ' ' + styles.compareHead}>
-            {['政权', '都城', '图示面积', '人口', '起讫年代'].map((k) => (
-              <span key={k}>{k}</span>
-            ))}
-          </div>
-          {sides.map((s, i) => (
-            <div
-              className={styles.compareRow + ' ' + (i ? styles.rightSide : styles.leftSide)}
-              title={s.name + ' · ' + compareDate(s.y)}
-              key={i}
-            >
-              <strong>{s.name}</strong>
-              <span>{s.seats.map((c) => c.name).join('、') || '未收录'}</span>
-              <span>约 {displayArea(measureTerritory(s.poly))}</span>
-              <span>
-                {s.population.source ? (
-                  <>
-                    {s.population.text}
-                    <small>公元{s.population.date}</small>
-                  </>
-                ) : (
-                  '未收录'
-                )}
-              </span>
-              <span>{polityDates.get(s.key)?.years || '未收录'}</span>
-            </div>
-          ))}
+      </aside>
+      {picking ? (
+        <div className={styles.prompt}>
+          拖动时间轴{a.stage.areas.length > 1 ? '或点选另一政权' : '选择年份'}
         </div>
-      </div>
+      ) : (
+        <div id="overlapKey" className={styles.overlapKey} hidden={!overlay}>
+          <span>{only(a, '参照')}</span>
+          <span>{common ? '共有约 ' + displayArea(common) : '无重合'}</span>
+          <span>{only(b, '当前')}</span>
+        </div>
+      )}
       {panel !== null && (
         <Dialog
-          title={panel === 'notes' ? '对比 · 数据说明' : (panel ? '右' : '左') + '侧 · 选择年份与政权'}
+          title={panel === 'data' ? '对比数据' : (panel ? '当前' : '固定参照') + ' · 选择年份与政权'}
           close={() => setPanel(null)}
         >
-          {panel === 'notes' ? (
-            <Notes sides={sides} common={common} />
+          {panel === 'data' ? (
+            <>
+              <table className={styles.compareTable} id="compareTable">
+                <thead>
+                  <tr>
+                    <th>政权</th>
+                    {sides.map((s, i) => (
+                      <th key={i} className={i ? styles.rightSide : styles.leftSide} scope="col">
+                        {s.name}
+                        <small>{compareDate(s.y)}</small>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">都城</th>
+                    {sides.map((s, i) => (
+                      <td key={i}>{s.seats.map((c) => c.name).join('、') || '未收录'}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">图示面积</th>
+                    {sides.map((s, i) => (
+                      <td key={i}>约 {displayArea(measureTerritory(s.poly))}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">人口</th>
+                    {sides.map((s, i) => (
+                      <td key={i}>
+                        {s.population.source ? (
+                          <>
+                            {s.population.text}
+                            <small>公元{s.population.date}</small>
+                          </>
+                        ) : (
+                          '未收录'
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row">起讫年代</th>
+                    {sides.map((s, i) => (
+                      <td key={i}>{polityDates.get(s.key)?.years || '未收录'}</td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+              <details className={styles.notes}>
+                <summary>数据与口径说明</summary>
+                <Notes sides={sides} common={common} />
+              </details>
+            </>
           ) : (
             <div className={panel ? styles.rightSide : styles.leftSide}>
               <Editor

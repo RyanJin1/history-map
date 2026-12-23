@@ -23,7 +23,22 @@ test('双击入口断网可搜索、对比和采样地势', async ({ page, conte
   await expect(page.locator('#popup')).toContainText('海拔约')
   await page.keyboard.press('Escape')
   await page.locator('#compare').click()
-  await page.locator('#overlay').click()
+  await page.locator('#search').click()
+  await page.locator('#content input').fill('713')
+  await page.locator('#content input').press('Enter')
   await expect(page.locator('#overlapKey')).toContainText('共有约')
+  expect(errors).toEqual([])
+})
+
+test('双击入口断网加载洞察格网和历史地层', async ({ page, context }) => {
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await context.setOffline(true)
+  await page.goto(pathToFileURL(resolve('index.html')).href)
+  await page.locator('#insights').click()
+  const dialog = page.getByRole('dialog', { name: '山河洞察' })
+  await dialog.getByRole('button', { name: /洛阳.*次/ }).click({ timeout: 12000 })
+  await expect(dialog.getByRole('slider', { name: '选择地层' })).toBeVisible()
+  await dialog.getByRole('button', { name: '退出洞察' }).click()
   expect(errors).toEqual([])
 })

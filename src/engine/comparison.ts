@@ -15,6 +15,9 @@ export function createComparison(
   pathFor: (p: Polygon) => Path2D,
   size: () => MapLayout,
 ) {
+  // Expand the framing only when a moving border needs more space.
+  // Otherwise the fixed reference would jump at every phase change.
+  let extent: Polygon['bounds'] | undefined
   const comparison: {
     sides: DrawSide[]
     sheets: HTMLCanvasElement[]
@@ -36,17 +39,20 @@ export function createComparison(
     comparison.split = split
     comparison.sides = sides.map((s) => ({ ...s, path: pathFor(s.poly) }))
     if (changed) comparison.camera = null
-    if (changed && !swapped) centerComparison()
-    else {
+    if (changed && !swapped && previous[0]?.poly !== sides[0].poly) centerComparison()
+    else if (changed && !swapped && view.z === 1) {
+      extent = fitPair(view, comparison.sides, size(), true, extent)
+      redraw()
+    } else {
       fitComparison()
       redraw()
     }
   }
   function fitComparison() {
-    fitPair(view, comparison.sides, size(), false)
+    fitPair(view, comparison.sides, size(), false, extent)
   }
   function centerComparison() {
-    fitPair(view, comparison.sides, size(), true)
+    extent = fitPair(view, comparison.sides, size(), true)
     redraw()
   }
   function comparisonScene(sides: DrawSide[], index: number) {
@@ -142,6 +148,7 @@ export function createComparison(
       comparison.camera = null
     },
     clear() {
+      extent = undefined
       comparison.sheets = []
       comparison.camera = null
       comparison.sides = []

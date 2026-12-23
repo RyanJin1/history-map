@@ -37,7 +37,7 @@ export function MapCanvas({
       aura: aura.current!,
     }
     const instance = createEngine(surfaces, data, mapHost(surfaces, onControls, onFocus), {
-      onSelect: (id: number) => store.setState({ playing: false, detail: { id } }),
+      onSelect: (id: number) => store.go(store.getState().year, false, { id }),
       onCity: (c: City) =>
         store.setState({
           playing: false,

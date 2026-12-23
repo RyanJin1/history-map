@@ -48,7 +48,7 @@ export function createEngine(
   ]
   let scene: Scene,
     layout = host.measure(),
-    saved: Camera | undefined
+    saved: { camera: Camera; era: Scene['era'] } | undefined
   let areas: Region[] = [],
     hits: CityHit[] = [],
     active: Region | null = null
@@ -59,7 +59,7 @@ export function createEngine(
   const relief = new Image(),
     backdrop = new Image()
   const snapshot = () => ({ ...layout, active, phase: scene.phase, layers: scene.layers, year: scene.year })
-  const { renderScene, drawBase } = createTerritories(
+  const { renderScene, drawBase, drawWater } = createTerritories(
     canvas,
     glow,
     camera,
@@ -120,7 +120,18 @@ export function createEngine(
       lastControls = controls
       host.onControls(controls)
     }
-    if (scene.comparison) return compare.draw()
+    if (scene.comparison) {
+      compare.draw()
+      if (scene.layers.河流湖泊) {
+        ctx.save()
+        ctx.translate(camera.X(0), camera.Y(0))
+        ctx.scale(view.sx, -view.sy)
+        drawWater(ctx)
+        ctx.restore()
+      }
+      hits = drawLabels(ctx, atlas, camera, layout, scene, [])
+      return
+    }
     const { width, height, ratio } = layout
     const key = [width, height, ratio, view.x, view.y, view.sx, view.ox, view.oy].join(',')
     const visible = transition.render(
@@ -178,7 +189,7 @@ export function createEngine(
     },
     select(x, y) {
       if (scene.comparison) return
-      const city = cityAt(x, y),
+      const city = !scene.picking && cityAt(x, y),
         area = areaAt(x, y)
       if (city) events.onCity(city)
       else if (area) events.onSelect(area.id)
@@ -236,6 +247,7 @@ export function createEngine(
       !prev ||
       next.comparison ||
       prev.comparison ||
+      prev.picking !== next.picking ||
       changed ||
       next.folded !== prev.folded ||
       next.detail !== prev.detail
@@ -245,23 +257,25 @@ export function createEngine(
       canvas.width = Math.round(layout.width * layout.ratio)
       canvas.height = Math.round(layout.height * layout.ratio)
     }
-    if (newEra && !prev?.comparison) {
+    if (newEra && !prev?.comparison && (!next.comparison || !prev)) {
       view.x = next.era.name === '三国' ? 109 : next.era.x
       view.y = next.era.y
       view.z = 1
       fitMap(view, next.era, layout)
     }
+    const entering = !prev?.comparison && !prev?.picking && (next.comparison || next.picking)
+    if (entering) saved = { camera: { ...view }, era: prev?.era ?? next.era }
     if (next.comparison) {
-      if (!prev?.comparison) {
-        saved = { ...view }
-        hover.leave()
-      }
+      if (!prev?.comparison) hover.leave()
+      if (prev?.layers.地形晕渲 !== next.layers.地形晕渲) compare.invalidate()
       compare.update(next.comparison)
-    } else if (prev?.comparison) {
+    } else if (prev?.comparison || (prev?.picking && !next.picking)) {
       compare.clear()
-      Object.assign(view, saved)
-      if (newEra) home()
+      if (saved?.era === next.era) Object.assign(view, saved.camera)
+      else home()
       resize()
+    } else if (next.picking && !prev?.picking) {
+      redraw()
     }
     if (prev?.detail !== next.detail) {
       focus(next.detail)

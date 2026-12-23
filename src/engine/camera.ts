@@ -1,4 +1,4 @@
-import { clamp, type Point } from '../domain/types'
+import { clamp, type Point, type Shape } from '../domain/types'
 import type { Era } from '../domain/calendar'
 import type { Side } from '../domain/history'
 import type { Camera, MapControls, MapLayout, Projection } from './types'
@@ -28,31 +28,32 @@ export function fitMap(view: Camera, era: Era, { width, height, bottom }: MapLay
 export function fitPair(
   view: Camera,
   sides: readonly Side[],
-  { width, compareTop, compareBottom }: MapLayout,
+  { width, compareTop, compareBottom, cardRight }: MapLayout,
   center: boolean,
-) {
+  include?: Shape['bounds'],
+): Shape['bounds'] {
   const [aw, as, ae, an] = sides[0].poly.bounds,
-    [bw, bs, be, bn] = sides[1].poly.bounds
-  const west = Math.min(aw, bw),
-    east = Math.max(ae, be),
-    north = Math.max(an, bn),
-    south = Math.min(as, bs)
+    [bw, bs, be, bn] = sides[1].poly.bounds,
+    [w, s, e, n] = include ?? sides[0].poly.bounds
+  const west = Math.min(aw, bw, w),
+    east = Math.max(ae, be, e),
+    north = Math.max(an, bn, n),
+    south = Math.min(as, bs, s)
   if (center) {
     view.x = (west + east) / 2
     view.y = (south + north) / 2
     view.z = 1
   }
-  const top = compareTop + 6,
-    room = Math.max(60, compareBottom - 44 - top)
-  view.ox = width / 2
+  const top = compareTop + (compareBottom > 380 ? 24 : 8),
+    room = Math.max(60, compareBottom - (compareBottom > 380 ? 56 : 44) - top)
+  const left = compareTop ? 14 : cardRight + 14
+  const right = compareTop ? 14 : 68
+  view.ox = (left + width - right) / 2
   view.oy = top + room / 2
   view.sy =
-    view.z *
-    Math.min(
-      Math.max(100, width - (width < 680 ? 56 : 168)) / (0.876 * (east - west)),
-      room / (north - south),
-    )
+    view.z * Math.min(Math.max(100, width - left - right) / (0.876 * (east - west)), room / (north - south))
   view.sx = view.sy * 0.876
+  return [west, south, east, north]
 }
 export function controlsFor(view: Camera, layout: MapLayout): MapControls {
   const km = (111.2 * Math.cos((view.y * Math.PI) / 180)) / view.sx

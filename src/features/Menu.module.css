@@ -6,12 +6,9 @@
 .menu {
   position: absolute;
   z-index: 4;
-  padding: 15px 18px;
   max-width: min(285px, 90vw);
   font-size: 14px;
   line-height: 1.65;
-}
-.menu {
   padding: 7px;
   width: 195px;
   max-height: calc(100dvh - var(--head) - 24px);
@@ -54,4 +51,26 @@
   transition:
     background 0.2s,
     box-shadow 0.2s;
+}
+
+.menu[data-owner='layers'] {
+  max-height: calc(100dvh - var(--head) - var(--foot) - 72px);
+}
+@media (max-height: 560px), (max-width: 760px) {
+  .menu[data-owner='layers'] {
+    width: min(232px, 100vw - 110px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 480px) and (max-height: 380px) {
+  .menu[data-owner='layers'] {
+    width: 285px;
+    padding: 5px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .menu[data-owner='layers'] button {
+    padding: 6px;
+  }
 }

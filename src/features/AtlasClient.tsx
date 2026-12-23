@@ -18,6 +18,7 @@ import { Panels, type Panel } from './Panels'
 import { Menu, type MenuName } from './Menu'
 import { Prototype } from './Prototype'
 import { Icon } from './ui'
+import { Insights } from '../insights/Insights'
 
 export default function AtlasClient() {
   const [data, setData] = useState<MapData>()
@@ -59,14 +60,31 @@ function Atlas({ data }: { data: MapData }) {
   const [hovered, onHover] = useState<number | null>(null)
   const [menu, setMenu] = useState<MenuName | null>(null)
   const [panel, setPanel] = useState<Panel | null>(null)
+  const [insights, setInsights] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const era = periodAt(year),
     phase = phaseAt(atlas, year)
   const areas = useMemo(() => areasAt(atlas, year, phase, era), [atlas, phase, era, year])
   const cities = useMemo(() => currentCities(atlas, phase, year), [atlas, phase, year])
+  const picking = !!comparison?.picking
+  const mapLayers = useMemo(
+    () => (comparing && !layers.政权疆域 ? { ...layers, 政权疆域: true } : layers),
+    [layers, comparing],
+  )
   const scene = useMemo(
-    () => ({ year, era, phase, areas, cities, layers, folded, detail, comparison }),
-    [year, era, phase, areas, cities, layers, folded, detail, comparison],
+    () => ({
+      year,
+      era,
+      phase,
+      areas,
+      cities,
+      layers: mapLayers,
+      folded,
+      detail,
+      picking,
+      comparison: picking ? null : comparison,
+    }),
+    [year, era, phase, areas, cities, mapLayers, folded, detail, comparison, picking],
   )
   const selected = detail && 'id' in detail ? detail.id : undefined
   const variant =
@@ -82,15 +100,14 @@ function Atlas({ data }: { data: MapData }) {
   }
   function changeMode(on: boolean) {
     setMenu(null)
-    store.setState({ comparing: on, detail: null, playing: false })
+    if (on) store.startComparison()
+    else store.endComparison()
   }
   useEffect(() => syncLocation(store, atlas), [store, atlas])
   const previous = useRef(false)
   useLayoutEffect(() => {
     if (previous.current || comparing)
-      document
-        .getElementById(comparing ? (store.getState().comparison.overlay ? 'overlay' : 'split') : 'compare')
-        ?.focus({ preventScroll: true })
+      document.getElementById(comparing ? 'scrub' : 'compare')?.focus({ preventScroll: true })
     previous.current = comparing
   }, [comparing, store])
   useEffect(() => {
@@ -114,7 +131,7 @@ function Atlas({ data }: { data: MapData }) {
       (e) => {
         const el = e.target as Element
         if (!el.closest('#menu,#layers,#speed')) setMenu(null)
-        if (store.getState().detail && !el.closest('#popup,#map,#list button'))
+        if (store.getState().detail && !el.closest('#popup,#map,#list button,#compare'))
           store.setState({ detail: null })
       },
       options,
@@ -127,11 +144,12 @@ function Atlas({ data }: { data: MapData }) {
         const { year, comparing } = store.getState()
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault()
-          if (!comparing) open('搜索')
+          open('搜索')
           return
         }
-        if (comparing) {
-          if (e.key === 'Escape') changeMode(false)
+        if (e.defaultPrevented) return
+        if (comparing && e.key === 'Escape' && !document.getElementById('menu')) {
+          changeMode(false)
           return
         }
         if (e.key === 'Escape') {
@@ -185,24 +203,6 @@ function Atlas({ data }: { data: MapData }) {
           <img src="seal.svg" width="40" height="40" alt="" />
           山河纪
         </div>
-        <div id="compareModes" className={styles.compareModes} role="group" aria-label="对比视图">
-          <button
-            id="split"
-            aria-pressed={!comparison?.overlay}
-            onClick={() => store.compare({ overlay: false })}
-          >
-            <Icon name="compare" />
-            分屏
-          </button>
-          <button
-            id="overlay"
-            aria-pressed={!!comparison?.overlay}
-            onClick={() => store.compare({ overlay: true })}
-          >
-            <Icon name="overlap" />
-            叠加
-          </button>
-        </div>
         <nav className={styles.nav}>
           <button
             id="search"
@@ -215,39 +215,19 @@ function Atlas({ data }: { data: MapData }) {
             <span>搜索</span>
             <kbd>⌘ K</kbd>
           </button>
-          <button id="index" title="朝代索引" aria-label="朝代索引" onClick={() => open('朝代索引')}>
-            <Icon name="book" />
-            <span>朝代</span>
-          </button>
           <button
-            id="compare"
-            title="跨朝代疆域对比"
-            aria-label="跨朝代疆域对比"
-            onClick={() => changeMode(true)}
+            id="insights"
+            title="山河洞察"
+            aria-label="山河洞察"
+            aria-haspopup="dialog"
+            onClick={() => {
+              store.setState({ playing: false, detail: null })
+              setMenu(null)
+              setInsights(true)
+            }}
           >
-            <Icon name="compare" />
-            <span>对比</span>
-          </button>
-          <button
-            id="exitCompare"
-            className={styles.exitCompare}
-            title="退出对比"
-            aria-label="退出对比"
-            onClick={() => changeMode(false)}
-          >
-            <Icon name="close" />
-            <span>退出对比</span>
-          </button>
-          <button
-            id="layers"
-            aria-controls="menu"
-            aria-expanded={menu === 'layers'}
-            title="图层"
-            aria-label="图层"
-            onClick={() => toggle('layers')}
-          >
-            <Icon name="layers" />
-            <span>图层</span>
+            <Icon name="insights" />
+            <span>洞察</span>
           </button>
           <i />
           <button
@@ -298,7 +278,18 @@ function Atlas({ data }: { data: MapData }) {
           }}
         />
         <Compass />
-        <div id="tools" className={styles.tools}>
+        <div id="tools" className={styles.tools} role="group" aria-label="地图工具">
+          <button
+            id="layers"
+            className="paper"
+            aria-controls="menu"
+            aria-expanded={menu === 'layers'}
+            title="图层"
+            aria-label="图层"
+            onClick={() => toggle('layers')}
+          >
+            <Icon name="layers" />
+          </button>
           <div className="paper">
             <button
               id="plus"
@@ -379,6 +370,7 @@ function Atlas({ data }: { data: MapData }) {
         )}
       </main>
       <Timeline
+        toggleCompare={() => changeMode(!comparing)}
         store={store}
         menu={menu === 'speed'}
         toggleSpeed={() => toggle('speed')}
@@ -387,6 +379,17 @@ function Atlas({ data }: { data: MapData }) {
       />
       {menu && <Menu name={menu} store={store} close={() => setMenu(null)} />}
       {panel && <Panels panel={panel} store={store} atlas={atlas} close={() => setPanel(null)} />}
+      {insights && (
+        <Insights
+          data={data}
+          year={year}
+          close={() => setInsights(false)}
+          jump={(y) => {
+            store.go(y)
+            setInsights(false)
+          }}
+        />
+      )}
       {variant && <Prototype store={store} year={year} engine={engine} atlas={atlas} />}
     </div>
   )

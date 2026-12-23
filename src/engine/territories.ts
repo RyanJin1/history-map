@@ -93,8 +93,25 @@ export function createTerritories(
     }
     c.restore()
   }
+  function drawWater(c: CanvasRenderingContext2D) {
+    const { year, layers } = frame()
+    const s = view.sx
+    if (layers.河流湖泊) {
+      for (const { lake, rank, from, to, path } of waterways) {
+        if ((from != null && year < from) || (to && year >= to) || rank > Math.max(3, s / 7)) continue
+        if (lake) {
+          c.fillStyle = '#5c626e'
+          c.fill(path, 'evenodd')
+        } else {
+          c.lineWidth = ((rank === 1 ? 1.25 : rank === 2 ? 0.84 : 0.6) * clamp(s / 21, 0.75, 1.6)) / s
+          c.strokeStyle = rank === 1 ? '#a8a6ae99' : rank === 2 ? '#a29da876' : '#9a94a15b'
+          c.stroke(path)
+        }
+      }
+    }
+  }
   function renderScene(surface: HTMLCanvasElement, regions: Region[], stage: Phase) {
-    const { width, height, ratio, year, layers, active } = frame()
+    const { width, height, ratio, layers, active } = frame()
     if (surface.width !== canvas.width) surface.width = canvas.width
     if (surface.height !== canvas.height) surface.height = canvas.height
     const c = surface.getContext('2d')!,
@@ -117,19 +134,7 @@ export function createTerritories(
     c.scale(s, -view.sy)
     for (const a of visible) fillArea(c, a, active)
     c.globalAlpha = 1
-    if (layers.河流湖泊) {
-      for (const { lake, rank, from, to, path } of waterways) {
-        if ((from != null && year < from) || (to && year >= to) || rank > Math.max(3, s / 7)) continue
-        if (lake) {
-          c.fillStyle = '#5c626e'
-          c.fill(path, 'evenodd')
-        } else {
-          c.lineWidth = ((rank === 1 ? 1.25 : rank === 2 ? 0.84 : 0.6) * clamp(s / 21, 0.75, 1.6)) / s
-          c.strokeStyle = rank === 1 ? '#a8a6ae99' : rank === 2 ? '#a29da876' : '#9a94a15b'
-          c.stroke(path)
-        }
-      }
-    }
+    drawWater(c)
     if (visible.length) {
       // Blur only at half CSS resolution. The core stays sharp on retina screens.
       const g = glow.getContext('2d')!
@@ -156,5 +161,5 @@ export function createTerritories(
     c.restore()
     return visible
   }
-  return { drawBase, renderScene }
+  return { drawBase, drawWater, renderScene }
 }

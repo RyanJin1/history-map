@@ -171,6 +171,29 @@
   margin: 7px 0 6px;
   gap: 3px;
 }
+.eraHint {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  width: max-content;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #100d10f7;
+  box-shadow: var(--glow);
+  font-size: 13px;
+  line-height: 1.85;
+  font-variant-numeric: tabular-nums;
+}
+.eraHint > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.eraHint span:first-child {
+  color: #f0b1b6;
+}
 .bands button {
   font-size: 14px;
   height: 34px;
@@ -346,5 +369,94 @@
   }
   .bands button {
     font-size: 12px;
+  }
+}
+
+.compare {
+  height: 34px;
+  width: 90px;
+  border-radius: 6px;
+  border: 1px solid #734349;
+  color: #f1c4c6;
+  font-size: 14px;
+  gap: 5px;
+  white-space: nowrap;
+  background: #2113178a;
+}
+.compare:hover,
+.compare[id='exitCompare'] {
+  background: #2c161b;
+  border-color: #97535d;
+  box-shadow: var(--glow);
+}
+.reference {
+  position: absolute;
+  bottom: 10px;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.reference i {
+  position: absolute;
+  display: block;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #9ecaff;
+  box-shadow:
+    0 0 0 1px #7ea9df,
+    0 0 10px #81b3e999;
+  border: 3px solid #162131;
+  border-radius: 2px;
+}
+.reference i.merged {
+  width: 21px;
+  height: 21px;
+  background: #172532;
+  border: 1px solid #89b4e7;
+}
+.reference span {
+  position: absolute;
+  bottom: 21px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #b5d4ff;
+  border: 1px solid #416482;
+  font: 14px var(--digits);
+  background: #0e1825;
+  padding: 5px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .compare {
+    width: 76px;
+    font-size: 12px;
+    gap: 3px;
+  }
+}
+@media (max-width: 760px) {
+  .playbar {
+    gap: 6px;
+  }
+  .compare {
+    width: 74px;
+  }
+  .reference span {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 370px), (min-width: 640px) and (max-height: 480px) {
+  .compare {
+    width: 37px;
+  }
+  .compare span {
+    display: none;
+  }
+  .playbar {
+    gap: 3px;
   }
 }

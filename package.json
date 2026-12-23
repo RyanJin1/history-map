@@ -18,12 +18,14 @@
     "next": "^16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "three": "0.180.0",
     "zustand": "^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "0.180.0",
     "esbuild": "^0.27.0",
     "playwright": "1.63.0",
     "typescript": "^5.9.3",

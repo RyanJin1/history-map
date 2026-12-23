@@ -19,16 +19,18 @@ export function mapHost(
     onFocus,
     measure() {
       const sides = root.querySelector<HTMLElement>('#compareSides')
-      const table = root.querySelector<HTMLElement>('#comparisonData')
+      const bottom = footer.getBoundingClientRect().top - canvas.getBoundingClientRect().top
+      const rail = sides ?? card
+      const stacked = sides && sides.offsetWidth > canvas.clientWidth / 2
       return {
         width: canvas.clientWidth,
         height: canvas.clientHeight,
         ratio: Math.min(2.5, Math.max(window.devicePixelRatio, 1.5)),
-        bottom: footer.getBoundingClientRect().top - canvas.getBoundingClientRect().top,
-        cardRight: card.offsetLeft + card.offsetWidth,
-        cardBottom: card.offsetTop + card.offsetHeight,
-        compareTop: sides ? sides.offsetHeight + parseFloat(getComputedStyle(sides).top) : 0,
-        compareBottom: table?.offsetTop ?? 0,
+        bottom,
+        cardRight: rail.offsetLeft + rail.offsetWidth,
+        cardBottom: rail.offsetTop + rail.offsetHeight,
+        compareTop: stacked ? sides.offsetHeight + sides.offsetTop : 0,
+        compareBottom: stacked ? bottom - 30 : bottom,
       }
     },
     showGlow(on) {

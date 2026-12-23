@@ -5,7 +5,7 @@ import type { Era } from '../domain/calendar'
 
 export type Layers = Record<'政权疆域' | '都城' | '城邑' | '河流湖泊' | '周边标注' | '地形晕渲', boolean>
 export type Detail = { id: number } | { title: string; lines: string[]; xy: Point; center?: boolean }
-export type PairScene = { sides: [Side, Side]; overlay: boolean; split: number }
+export type PairScene = { sides: [Side, Side]; overlay: boolean; split: number; picking: boolean }
 export type Scene = {
   year: number
   era: Era
@@ -13,6 +13,7 @@ export type Scene = {
   areas: Area[]
   cities: City[]
   folded: boolean
+  picking: boolean
   comparison: PairScene | null
   layers: Layers
   detail: Detail | null

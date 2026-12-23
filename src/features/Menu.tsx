@@ -13,19 +13,23 @@ const names: Partial<Record<Layer, string>> = {
   地形晕渲: '地形',
 }
 export function Menu({ name, store, close }: { name: MenuName; store: AtlasStore; close: () => void }) {
-  const { speed, layers } = useStore(store)
+  const { speed, layers, comparing } = useStore(store)
   const ref = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
     const menu = ref.current!,
       anchor = document.getElementById(name)!
-    const rect = anchor.getBoundingClientRect()
-    menu.style.left = clamp(rect.right - menu.offsetWidth, 10, innerWidth - menu.offsetWidth - 10) + 'px'
-    const top = name === 'speed' ? rect.top - menu.offsetHeight - 10 : rect.bottom + 10
+    const rect = (name === 'layers' ? anchor.closest('#tools')! : anchor).getBoundingClientRect()
+    const left = (name === 'layers' ? rect.left - 10 : rect.right) - menu.offsetWidth
+    const legend = name === 'layers' ? document.getElementById('overlapKey') : null
+    const bottom =
+      legend && !legend.hidden ? Math.min(rect.bottom, legend.getBoundingClientRect().top - 8) : rect.bottom
+    const top = (name === 'layers' ? bottom : rect.top - 10) - menu.offsetHeight
+    menu.style.left = clamp(left, 10, innerWidth - menu.offsetWidth - 10) + 'px'
     menu.style.top = clamp(top, 8, innerHeight - menu.offsetHeight - 8) + 'px'
     ;(menu.querySelector<HTMLElement>('[aria-pressed=true]') ?? menu.querySelector('button'))?.focus({
       preventScroll: true,
     })
-  }, [name])
+  }, [name, comparing])
   const items: [string, boolean, () => void][] =
     name === 'speed'
       ? [0.5, 1, 2, 5, 10].map((n) => [
@@ -37,7 +41,9 @@ export function Menu({ name, store, close }: { name: MenuName; store: AtlasStore
             document.getElementById('speed')?.focus()
           },
         ])
-      : (Object.keys(layers) as Layer[]).map((k) => [names[k] || k, layers[k], () => store.toggleLayer(k)])
+      : (Object.keys(layers) as Layer[])
+          .filter((k) => !comparing || k !== '政权疆域')
+          .map((k) => [names[k] || k, layers[k], () => store.toggleLayer(k)])
   return (
     <section
       ref={ref}

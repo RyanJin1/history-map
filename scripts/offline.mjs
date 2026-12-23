@@ -1,3 +1,4 @@
+import { prepareInsights } from './insights.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { build } from 'esbuild'
 await build({
@@ -13,3 +14,4 @@ await build({
 // pixels from a canvas that contains images loaded by filesystem path.
 const image = readFileSync('assets/relief.webp').toString('base64')
 writeFileSync('offline/texture.js', 'document.currentScript.payload="data:image/webp;base64,' + image + '"')
+await prepareInsights('offline')

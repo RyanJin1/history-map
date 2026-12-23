@@ -1,5 +1,9 @@
 import type { Gestures } from '../engine/types'
-export function bindGestures(canvas: HTMLCanvasElement, { leave, hover, select, pan, zoom }: Gestures) {
+export function bindGestures(
+  canvas: HTMLCanvasElement,
+  { leave, hover, select, pan, zoom }: Gestures,
+  scroll?: (event: WheelEvent) => void,
+) {
   const events = new AbortController(),
     options = { signal: events.signal }
   const touches = new Map<number, PointerEvent>()
@@ -65,6 +69,7 @@ export function bindGestures(canvas: HTMLCanvasElement, { leave, hover, select, 
     'wheel',
     (e) => {
       e.preventDefault()
+      if (scroll && !e.ctrlKey) return scroll(e)
       zoom(Math.exp(-e.deltaY * 0.0018), e.offsetX, e.offsetY)
     },
     { ...options, passive: false },
