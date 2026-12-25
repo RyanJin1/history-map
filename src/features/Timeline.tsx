@@ -1,7 +1,9 @@
 import styles from './Timeline.module.css'
-import { useLayoutEffect, useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useEffect, useRef, useState, useMemo, type PointerEvent } from 'react'
 import { useStore } from 'zustand'
-import { clamp } from '../domain/types'
+import { clamp, type Atlas } from '../domain/types'
+import { timelineStages } from '../domain/timeline'
+import { StagePreview, StagePicker } from './TimelineStages'
 import {
   position,
   yearFor,
@@ -102,6 +104,7 @@ function usePlayback(store: AtlasStore, playing: boolean) {
 }
 
 type Props = {
+  atlas: Atlas
   store: AtlasStore
   menu: boolean
   toggleCompare: () => void
@@ -109,14 +112,21 @@ type Props = {
   onScrub: (on: boolean) => void
   pick: (name: string, choices: Era[]) => void
 }
-export function Timeline({ store, menu, toggleSpeed, toggleCompare, onScrub, pick }: Props) {
+export function Timeline({ atlas, store, menu, toggleSpeed, toggleCompare, onScrub, pick }: Props) {
   const { year, speed, playing, comparing, comparison } = useStore(store)
   usePlayback(store, playing)
   const era = periodAt(year)
   const scrub = useRef<HTMLDivElement>(null),
     bands = useRef<HTMLDivElement>(null),
-    out = useRef<HTMLOutputElement>(null)
-  const offset = useRef(0)
+    out = useRef<HTMLButtonElement>(null)
+  const stages = useMemo(() => timelineStages(atlas), [atlas])
+  const stageIndex = stages.findLastIndex((s) => s.start <= year)
+  const current = stages[stageIndex]
+  const [picker, setPicker] = useState(false)
+  const [preview, setPreview] = useState<number | 'current' | null>(null)
+  const drag = useRef<{ id: number; start: number; offset: number; moved: boolean } | null>(null)
+  const dismiss = useRef<number | undefined>(undefined)
+  useEffect(() => () => clearTimeout(dismiss.current), [])
   const [width, setWidth] = useState(0)
   const [edges, setEdges] = useState(() => eras.map((e) => e.i / 21))
   const [labelWidth, setLabelWidth] = useState(0)
@@ -166,15 +176,74 @@ export function Timeline({ store, menu, toggleSpeed, toggleCompare, onScrub, pic
   const pinLabelX = clamp(pinX, 45, width - 45)
   const showPinLabel = comparing && Math.abs(pinLabelX - x - shift) > labelWidth / 2 + 54
   const selected = groups.findLastIndex(([, i]) => i <= era.i)
-  const scrubAt = (clientX: number) => {
+  const previewYear = preview === 'current' ? year : preview
+  const previewIndex =
+    previewYear === null || hint || picker || menu || playing
+      ? -1
+      : previewYear === year
+        ? stageIndex
+        : stages.findLastIndex((s) => s.start <= previewYear)
+  const stage = stages[previewIndex]
+  const nextStage = stages[previewIndex + 1]
+  const previewX = previewYear === null ? x : position(edges, previewYear) * width
+  const previewWidth = Math.min(286, width)
+  const yearAt = (clientX: number, offset = 0) => {
     const rect = scrub.current!.getBoundingClientRect()
-    store.go(
-      clientX >= rect.right - 0.5
-        ? 1949
-        : clientX <= rect.left + 0.5
-          ? -2070
-          : yearFor(edges, clamp((clientX - rect.left - offset.current) / rect.width, 0, 1)),
-    )
+    if (clientX >= rect.right - 0.5) return 1949
+    if (clientX <= rect.left + 0.5) return -2070
+    return yearFor(edges, clamp((clientX - rect.left - offset) / rect.width, 0, 1))
+  }
+  function showPreview(value: number | 'current' | null) {
+    clearTimeout(dismiss.current)
+    setPreview(value)
+  }
+  // The year badge is also a drag handle. A stationary click opens the
+  // stage list, so short-lived phases stay reachable even on narrow screens.
+  const isHandle = (e: PointerEvent<HTMLElement>) =>
+    e.currentTarget === out.current || !!(e.target as Element).closest('#pointer')
+  const gestures = {
+    onPointerDown(e: PointerEvent<HTMLElement>) {
+      if (!e.isPrimary || e.button !== 0) return
+      setHint(null)
+      const handle = isHandle(e)
+      const offset = handle ? e.clientX - scrub.current!.getBoundingClientRect().left - x : 0
+      drag.current = { id: e.pointerId, start: e.clientX, offset, moved: false }
+      e.currentTarget.setPointerCapture(e.pointerId)
+      onScrub(true)
+      if (!handle) store.go(yearAt(e.clientX))
+      else if (playing) store.setState({ playing: false })
+      showPreview('current')
+    },
+    onPointerMove(e: PointerEvent<HTMLElement>) {
+      const active = drag.current
+      if (active) {
+        if (active.id !== e.pointerId || (!active.moved && Math.abs(e.clientX - active.start) < 3)) return
+        active.moved = true
+        store.go(yearAt(e.clientX, active.offset))
+      } else if (e.pointerType !== 'touch') {
+        const handle = isHandle(e)
+        showPreview(handle ? 'current' : yearAt(e.clientX))
+      }
+    },
+    onPointerLeave(e: PointerEvent<HTMLElement>) {
+      if (!drag.current && e.pointerType !== 'touch') showPreview(null)
+    },
+    onLostPointerCapture(e: PointerEvent<HTMLElement>) {
+      if (drag.current?.id !== e.pointerId) return
+      drag.current = null
+      onScrub(false)
+      dismiss.current = window.setTimeout(() => setPreview(null), 1800)
+    },
+    onBlur() {
+      if (!drag.current) showPreview(null)
+    },
+  }
+  const skipClick = useRef(false)
+  function openPicker() {
+    showPreview(null)
+    setHint(null)
+    store.setState({ playing: false, detail: null })
+    setPicker(true)
   }
   let lastX = -Infinity
   return (
@@ -234,7 +303,31 @@ export function Timeline({ store, menu, toggleSpeed, toggleCompare, onScrub, pic
           <span>{comparing ? '结束对比' : '对比'}</span>
         </button>
       </div>
-      <div className={styles.time}>
+      <div className={styles.time} style={css({ '--cursor': x + 'px' })}>
+        <button
+          id="stageLabel"
+          className={styles.readout}
+          ref={out}
+          aria-haspopup="dialog"
+          aria-expanded={picker}
+          aria-label={'选择疆域阶段，' + compareDate(year) + ' ' + era.name + ' ' + current.title}
+          style={css({ '--shift': shift + 'px' })}
+          {...gestures}
+          onPointerDown={(e) => {
+            skipClick.current = false
+            gestures.onPointerDown(e)
+          }}
+          onPointerUp={() => {
+            skipClick.current = !!drag.current?.moved
+          }}
+          onClick={(e) => {
+            if (!e.detail || !skipClick.current) openPicker()
+          }}
+        >
+          <time>{compareDate(year)}</time>
+          <span>{current.title.startsWith(era.name) ? current.title : era.name + ' · ' + current.title}</span>
+          <Icon name="up" size={13} />
+        </button>
         <div
           id="scrub"
           className={styles.scrub}
@@ -242,24 +335,38 @@ export function Timeline({ store, menu, toggleSpeed, toggleCompare, onScrub, pic
           tabIndex={0}
           role="slider"
           aria-label="历史年份"
+          aria-keyshortcuts="PageUp PageDown"
           aria-valuemin={-2070}
           aria-valuemax={1949}
           aria-valuenow={year}
-          aria-valuetext={yearName(year) + ' ' + era.name}
-          style={css({ '--progress': p, '--cursor': x + 'px' })}
-          onPointerDown={(e) => {
-            setHint(null)
-            offset.current = (e.target as Element).closest('#pointer')
-              ? e.clientX - e.currentTarget.getBoundingClientRect().left - x
-              : 0
-            e.currentTarget.setPointerCapture(e.pointerId)
-            onScrub(true)
-            scrubAt(e.clientX)
+          aria-valuetext={
+            yearName(year) +
+            ' ' +
+            era.name +
+            ' ' +
+            current.title +
+            '，第' +
+            current.number +
+            '阶段，共' +
+            current.count +
+            '阶段'
+          }
+          style={css({ '--progress': p })}
+          {...gestures}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' && preview !== null) {
+              e.preventDefault()
+              showPreview(null)
+              return
+            }
+            if (e.key === 'PageUp' || e.key === 'PageDown') {
+              e.preventDefault()
+              const next = stages[stageIndex + (e.key === 'PageDown' ? 1 : -1)]
+              if (next) store.go(next.start)
+            }
+            if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(e.key))
+              showPreview('current')
           }}
-          onPointerMove={(e) => {
-            if (e.currentTarget.hasPointerCapture(e.pointerId)) scrubAt(e.clientX)
-          }}
-          onLostPointerCapture={() => onScrub(false)}
         >
           <div id="ticks" className={styles.ticks}>
             {[
@@ -301,13 +408,39 @@ export function Timeline({ store, menu, toggleSpeed, toggleCompare, onScrub, pic
               <i className={Math.abs(pinX - x) < 15 ? styles.merged : undefined} />
             </div>
           )}
+          {stage && (
+            <div
+              className={styles.phaseSpan}
+              style={{
+                left: position(edges, stage.start) * width,
+                width: (position(edges, nextStage?.start ?? 1949) - position(edges, stage.start)) * width,
+              }}
+            />
+          )}
+          {stage && previewYear !== year && <i className={styles.ghost} style={{ left: previewX }} />}
           <div id="pointer" className={styles.pointer}>
-            <output ref={out} style={css({ '--shift': shift + 'px' })}>
-              {compareDate(year)}
-            </output>
             <div />
           </div>
         </div>
+        {stage && previewYear !== null && (
+          <StagePreview
+            stage={stage}
+            next={nextStage}
+            year={previewYear}
+            x={clamp(previewX, previewWidth / 2, width - previewWidth / 2)}
+          />
+        )}
+        {picker && (
+          <StagePicker
+            stages={stages}
+            current={current}
+            select={(y) => {
+              setPicker(false)
+              store.go(y)
+            }}
+            close={() => setPicker(false)}
+          />
+        )}
         <div id="bands" className={styles.bands} ref={bands}>
           {groups.map(([name, i], j) => {
             const length = i === 20 ? 3 : name.length,

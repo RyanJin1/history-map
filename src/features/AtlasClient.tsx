@@ -18,6 +18,7 @@ import { Panels, type Panel } from './Panels'
 import { Menu, type MenuName } from './Menu'
 import { Prototype } from './Prototype'
 import { Icon } from './ui'
+import { StellarLink } from './StellarLink'
 import { Insights } from '../insights/Insights'
 
 export default function AtlasClient() {
@@ -141,6 +142,7 @@ function Atlas({ data }: { data: MapData }) {
       'keydown',
       (e) => {
         if (document.querySelector('dialog[open]') || (e.target as Element)?.closest?.('dialog')) return
+        if ((e.target as Element)?.closest('input,select,textarea')) return
         const { year, comparing } = store.getState()
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault()
@@ -229,6 +231,7 @@ function Atlas({ data }: { data: MapData }) {
             <Icon name="insights" />
             <span>洞察</span>
           </button>
+          <StellarLink store={store} />
           <i />
           <button
             id="help"
@@ -351,7 +354,7 @@ function Atlas({ data }: { data: MapData }) {
             江山时序
           </a>
         </div>
-        {detail && focus && (
+        {scene.detail && focus && (
           <MapDetail
             focus={focus}
             scene={scene}
@@ -370,6 +373,7 @@ function Atlas({ data }: { data: MapData }) {
         )}
       </main>
       <Timeline
+        atlas={atlas}
         toggleCompare={() => changeMode(!comparing)}
         store={store}
         menu={menu === 'speed'}

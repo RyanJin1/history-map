@@ -42,3 +42,18 @@ test('双击入口断网加载洞察格网和历史地层', async ({ page, conte
   await dialog.getByRole('button', { name: '退出洞察' }).click()
   expect(errors).toEqual([])
 })
+
+test('离线世系独立于时间轴，返回原年份', async ({ page, context }) => {
+  await context.setOffline(true)
+  await page.goto(pathToFileURL(resolve('index.html')).href + '?year=1399')
+  await page.getByRole('link', { name: '世系' }).click()
+  await expect(page.getByRole('button', { name: '展开夏', exact: true })).toBeVisible()
+  await page.getByLabel('3D 旋转').click()
+  await expect(page.getByRole('group', { name: '历代世系全图' })).toHaveAttribute('data-view', 'orbit')
+  await page.getByLabel('定位人物').fill('李世民')
+  await page.getByLabel('定位人物').press('Enter')
+  await expect(page.getByRole('heading', { name: '李世民' })).toBeVisible()
+  await expect(page.locator('#scrub')).toHaveCount(0)
+  await page.getByRole('link', { name: '返回地图' }).click()
+  await expect(page.locator('#scrub')).toHaveAttribute('aria-valuenow', '1399')
+})

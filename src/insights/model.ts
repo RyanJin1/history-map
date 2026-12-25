@@ -1,5 +1,5 @@
 import { fromIndex, yearIndex, eras, lastEraYear } from '../domain/calendar'
-import { areasAt, currentCities, phaseAt, type Area } from '../domain/history'
+import { currentCities, phaseAt, type Area } from '../domain/history'
 import { contains } from '../domain/geometry'
 import type { Atlas, Point } from '../domain/types'
 
@@ -13,13 +13,7 @@ export type Metric = 'changes' | 'longest' | 'capitals' | 'border' | 'dominance'
 export const fullSpan = { start: -2070, end: 1949 }
 export const years = ({ start, end }: Span) => yearIndex(end) - yearIndex(start) + 1
 
-export function historyStages(atlas: Atlas): Stage[] {
-  return atlas.phases.map((phase, i) => ({
-    start: phase.year,
-    end: fromIndex(yearIndex(atlas.phases[i + 1]?.year ?? 1950) - 1),
-    areas: areasAt(atlas, phase.year, phase),
-  }))
-}
+export { historyStages } from '../domain/history'
 export function between(stages: Stage[], span: Span) {
   return stages
     .filter((s) => s.start <= span.end && s.end >= span.start)

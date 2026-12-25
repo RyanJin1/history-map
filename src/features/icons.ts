@@ -1,4 +1,7 @@
 export const icons = {
+  cube: '<path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2Zm0 20V12M3 7l9 5 9-5M7.5 4.5l9.2 5"/>',
+  stellar:
+    '<ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-31 12 12)"/><circle cx="12" cy="12" r="7.4"/><circle cx="20" cy="6" r="1.7" fill="currentColor"/>',
   insights:
     '<path d="M3 20V5m0 15h18M7 15l4-6 4 3 6-9"/><circle cx="11" cy="9" r="1.4"/><circle cx="15" cy="12" r="1.4"/>',
   changes:

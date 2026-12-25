@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { addEarlyHistory } from '../data/early'
+import { timelineStages } from '../domain/timeline'
+import { periodAt, yearIndex } from '../domain/calendar'
 import type { Atlas } from '../domain/types'
 import { representativeCities } from '../domain/cities'
 import { contains } from '../domain/geometry'
@@ -121,4 +123,31 @@ it('固定选中政权后主时间轴仅更新当前侧，交换后按新的当�
   expect(store.getState().comparison.sides).toEqual([current, { y: -2070, key: '夏' }])
   store.endComparison()
   expect(store.getState()).toMatchObject({ year: -2070, comparing: false, playing: false })
+})
+
+it('阶段标签与地图共用时间边界、势力名称和代表色，没有零年或阶段断档', () => {
+  const stages = timelineStages(atlas)
+  expect(stages).toHaveLength(atlas.phases.length)
+  for (const [i, s] of stages.entries()) {
+    expect(s.title.length).toBeGreaterThan(0)
+    expect(s.title.length).toBeLessThanOrEqual(8)
+    expect(s.era).toBe(periodAt(s.end))
+    expect(s.number).toBe(stages[i - 1]?.era === s.era ? stages[i - 1].number + 1 : 1)
+    if (stages[i + 1]?.era !== s.era) expect(s.number).toBe(s.count)
+    expect(s.states).toEqual(
+      areasAt(atlas, s.end)
+        .filter((a) => a.role !== 'protectorate')
+        .map(({ name, edge }) => ({ name, edge })),
+    )
+    expect(phaseAt(atlas, s.end).year).toBe(s.start)
+    if (i) expect(yearIndex(s.start) - yearIndex(stages[i - 1].end)).toBe(1)
+  }
+  expect(stages.find((s) => s.start === -60)?.years).toBe('前60—8年')
+  expect(stages.find((s) => s.start === 263)).toMatchObject({
+    years: '263—264年',
+    title: '魏灭蜀汉',
+    number: 5,
+    count: 6,
+  })
+  expect(stages.at(-1)?.years).toBe('1949年')
 })

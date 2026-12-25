@@ -22,7 +22,8 @@ export function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: num
   )
 }
 export function Emblem({ name, size }: { name: string; size: number }) {
-  return <img src={emblemSrc(name)} width={size} height={size} alt="" />
+  const base = typeof location !== 'undefined' && location.protocol === 'file:' ? '' : '/'
+  return <img src={base + emblemSrc(name)} width={size} height={size} alt="" />
 }
 export function Dialog({
   title,

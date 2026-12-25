@@ -27,7 +27,7 @@
   margin-left: auto;
   gap: 20px;
 }
-.nav button {
+.nav :is(button, a) {
   height: 40px;
   min-width: 36px;
   padding: 0 6px;
@@ -35,6 +35,13 @@
   font-size: 15px;
   white-space: nowrap;
   color: var(--secondary);
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
 }
 .nav i,
 .legend i {
@@ -186,10 +193,10 @@
 .header::after {
   bottom: -1px;
 }
-.nav button:hover svg {
+.nav :is(button, a):hover svg {
   filter: drop-shadow(0 0 5px #ad566466);
 }
-.nav button:hover {
+.nav :is(button, a):hover {
   text-shadow: 0 0 12px #b04b5940;
 }
 @media (max-width: 1100px) {
@@ -224,11 +231,11 @@
   .nav {
     gap: 3px;
   }
-  .nav button {
+  .nav :is(button, a) {
     min-width: 40px;
   }
   .nav i,
-  .nav button span {
+  .nav :is(button, a) span {
     display: none;
   }
   .brand {
@@ -292,7 +299,7 @@
   display: none;
 }
 @media (max-width: 370px) {
-  .nav button {
+  .nav :is(button, a) {
     min-width: 37px;
   }
   .brand {
@@ -359,7 +366,7 @@
   }
 }
 @media (max-width: 350px) {
-  .nav button {
+  .nav :is(button, a) {
     min-width: 33px;
     padding: 0 5px;
   }
@@ -372,7 +379,7 @@
   .nav {
     gap: 0;
   }
-  .nav button {
+  .nav :is(button, a) {
     min-width: clamp(30px, 9.8vw, 40px);
     padding: 0 4px;
   }

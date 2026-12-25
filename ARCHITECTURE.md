@@ -25,6 +25,7 @@
 - [状态](src/state/atlas.ts) 保存年份、播放、图层、选中对象与对比选择。网址同步保留其他查询参数和锚点。浏览器前进或后退会重新解析选择。离线版读取启动参数，运行时不改写文件地址。
 - [数据加载](src/data/loader.ts) 按需读取本地脚本。数据通过各自的脚本元素传给加载器，避免全局回调和重复注入。基础地图只装载一次，打开地势后才读取高程。早期和 1949 年的补充分期位于 [early.ts](src/data/early.ts)。
 - [历史查询](src/domain/history.ts)、[纪年换算](src/domain/calendar.ts)、[政权标识](src/domain/polity.ts)、[代表城市](src/domain/cities.ts)、[史料选择](src/domain/statistics.ts) 和 [面积积分](src/domain/geometry.ts) 不依赖 DOM。地图年、疆域阶段和史料年份分开处理。同名政权的归属规则独立于颜色与徽记。
+- [阶段预览](src/features/TimelineStages.tsx)和洞察共用 [地图阶段](src/domain/history.ts) 的起止年份。每段止于下一个快照的前一年，跳过公元零年。[阶段短标题](src/domain/timeline.ts)优先取简写，再取图集描述里的标题。时间轴始终按年定位，点标签可按阶段跳到首年。
 - [时间轴](src/features/Timeline.tsx)、[政权卡片](src/features/PeriodCard.tsx)、[搜索与弹窗](src/features/Panels.tsx) 和 [对比](src/features/Comparison.tsx) 由 React 管理。固定参照后，时间轴、播放和搜索共同更新当前政权。初始时地图仍可点选同年的其他政权。对比卡可改选两侧、交换、切换叠加和分屏、查看数据。旧链接的 left 对应参照，right 对应当前年份，结束对比保留当前年。拖动分隔线直接更新画布，松手后保存位置。
 - [地图组件](src/features/MapCanvas.tsx) 挂载、更新和销毁[引擎实例](src/engine/map.ts)。[手势绑定](src/features/mapGestures.ts) 处理鼠标、触控与滚轮。[页面适配器](src/features/mapHost.ts) 测量布局、定位光效画布，把选中对象和控件数值回传给 React。
 - [详情面板](src/features/MapDetail.tsx) 渲染城市信息、人口与兵力、史料出处、地势和代表城市。[useRelief](src/features/useRelief.ts) 管理画布生命周期和异步请求，切换视图或关闭面板后忽略过期结果。[高程加载器](src/data/elevation.ts) 复用同一份格网，失败后可再次点击地势重试。
@@ -62,3 +63,13 @@
 - [格网聚合](src/insights/aggregate.ts) 在后台计算归属更替、连续年数、边界、最大政权和重心。[地点查询](src/insights/model.ts) 按原始坐标独立查询政权序列，处理未覆盖年份、都城标记与地层取样。
 - [热力图](src/insights/heat.ts) 用离屏栅格绘制地图与图例。[地层](src/insights/strata.ts) 按需加载 Three.js 透视相机，用 Canvas 路径绘制轮廓、侧壁和点选区域。[堆叠布局](src/insights/stackLayout.ts) 从下到上排列全部记录，选中层附近拉开间隔，密集处只隐藏重叠文字。
 - [地层交互](src/insights/Stack.tsx) 共用地图的指针和触摸手势。滚轮向上浏览较晚的记录，向下浏览较早的记录。[触控板滚动](src/insights/layerScroll.ts) 按相邻事件的间隔累计位移，反向时重置累计量，系统惯性结束后吸附到最近一层。拖动旋转，双击或双指缩放。画布聚焦时用空格播放或暂停，上下换层，左右旋转。
+
+## 世系
+
+- 顶部导航的[世系](src/insights/StellarPage.tsx)使用独立路由 `/stars/`，离线版使用 `index.html?view=stars`。默认展示全景，网页版支持 `person` 参数定位一个人。星图不加载地图数据，也不订阅地图时间轴。返回时从当前标签页的会话存储恢复地图年份和疆域对比。
+- [图谱](src/insights/chronicle.ts)汇总[早期王序](src/insights/earlyLineage.ts)、[历代在位表](src/insights/lineageData.ts)、[补充世系](src/insights/lineageHouses.ts)和[跨朝关系](src/insights/lineageLinks.ts)。[人物与关系](src/insights/imperial.ts)区分亲子、同辈、婚配、收养和帝位更替。人物姓名须唯一，朝代归属和坐标不用于推断关系。
+- 横向按时代与首次即位次序排列，已知同年首次即位者共用横坐标。各段宽度随人物密度调整。早期王序在各自时段内依次排列，无在位段的亲属靠近已知亲属。近景君主按[国势节点](src/insights/fortunes.ts)及节点间的世次插值定高，同级同高，同年同高者横向错开，其他亲属按间距避让。每个有国势的分支从首位到末位均应覆盖。[投影](src/insights/stellarLayout.ts)让星点在全景与近景间平滑过渡，绘制、人物标签和点击命中共用屏幕坐标。横向定位沿用统一时间尺度。
+- [全景星带](src/insights/galaxy.ts)以代表事件及分合点为锚，用统一的定性尺度平滑绘制趋势。分支在共用的分合点处有相同的高度与纵深。并立政权沿纵深分开，朝代内部的细微散布只帮助区分人物。装饰分支独立于亲缘和帝位更替数据。中景按可用空间显示君主和事件，近景恢复国势高度及亲属关系。
+- [相机](src/insights/stellarCamera.ts)使用 Three.js 正交投影。正视按时间和国势读图，旋转时以朝代和人物为观察对象。缩放随时代移动相机并补偿纵向尺度。全景拖动旋转，正视近景横拖平移。倾斜时选择人物会在邻近角度中挑选遮挡较少的方向，手动操作可中断转场。“正视”只重置角度，“全景”还会重置人物和时间范围。
+- [三维场景](src/insights/stellarScene.ts)按需载入 WebGL 渲染器。星核、星尘、星带细丝及关系线批量绘制，镜头停止后不持续渲染。[关系弧线与星点](src/insights/stellarObjects.ts)由三维坐标生成，高亮和普通连线共用曲线。[画布](src/insights/StarField.tsx)叠加人物标记与高亮，正视时叠加[星尘纹理](src/insights/galaxyDust.ts)。WebGL2 不可用或上下文丢失时保留相机投影与可交互的画布，恢复后重建场景。系统减少动态效果时禁用自动转场、视差和呼吸动画。
+- [世系回归检查](src/insights/lineageChecks.ts)仅供测试，保留早前核对过的亲缘样例。[关系遍历](src/insights/starMeaning.ts)高亮直接亲属和三步内的跨朝亲缘路径，另行叠加直接前后任。帝位更替不参与亲缘推算。[图例和人物缩略图](src/insights/RelationMap.tsx)与主图共用[五类关系及可见性规则](src/insights/relations.ts)。星云纹理由[画布](src/insights/nebula.ts)生成并按颜色缓存。静态背景、星图和高亮分层绘制。

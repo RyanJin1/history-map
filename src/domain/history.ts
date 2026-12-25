@@ -1,4 +1,4 @@
-import { periodAt } from './calendar'
+import { periodAt, fromIndex, yearIndex } from './calendar'
 import { mapPalette, polityColors } from './colors'
 import { polityKey } from './polity'
 import { periodEmblem, polityEmblem } from './emblems'
@@ -56,6 +56,14 @@ function isCapital(c: City, at: number) {
 }
 
 export type Area = ReturnType<typeof areasAt>[number]
+export function historyStages(atlas: Atlas) {
+  return atlas.phases.map((phase, i) => ({
+    start: phase.year,
+    end: fromIndex(yearIndex(atlas.phases[i + 1]?.year ?? 1950) - 1),
+    areas: areasAt(atlas, phase.year, phase),
+  }))
+}
+
 export function currentCities(atlas: Atlas, phase: Phase, year: number) {
   return citiesAt(atlas, phase)
     .filter((c) => (!c.start || year >= c.start) && (!c.end || year < c.end))
