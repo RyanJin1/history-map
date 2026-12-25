@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>南梁 · 梵刹</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#ecd6e0"/><stop offset=".52" stop-color="#d9acc0"/><stop offset="1" stop-color="#ca8aa6"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 3 36 12 49 18H15L28 12ZM25 21H39V25L54 31H10L25 25ZM21 34H43V38L60 45H4L21 38ZM15 48H49V57H37V51H27V57H15Z"/>
+<circle cx="10" cy="19" r="2.7" fill="#b07890"/>
+<circle cx="6" cy="32" r="2.7" fill="#b07890"/>
+<g transform="translate(64 0) scale(-1 1)">
+<circle cx="10" cy="19" r="2.7" fill="#b07890"/>
+<circle cx="6" cy="32" r="2.7" fill="#b07890"/>
+</g>
+</svg>

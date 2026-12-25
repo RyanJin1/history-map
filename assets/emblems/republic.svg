@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>中华民国 · 梅花朝阳</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c8d2ec"/><stop offset=".52" stop-color="#90a3d9"/><stop offset="1" stop-color="#637ec9"/></linearGradient></defs>
+<g transform="rotate(0 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 21C13 10 22 1 32 4C42 1 51 10 42 21L37 18H27Z"/>
+</g>
+<g transform="rotate(72 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 21C13 10 22 1 32 4C42 1 51 10 42 21L37 18H27Z"/>
+</g>
+<g transform="rotate(144 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 21C13 10 22 1 32 4C42 1 51 10 42 21L37 18H27Z"/>
+</g>
+<g transform="rotate(216 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 21C13 10 22 1 32 4C42 1 51 10 42 21L37 18H27Z"/>
+</g>
+<g transform="rotate(288 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 21C13 10 22 1 32 4C42 1 51 10 42 21L37 18H27Z"/>
+</g>
+<g transform="rotate(0 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(30 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(60 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(90 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(120 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(150 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(180 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(210 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(240 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(270 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(300 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<g transform="rotate(330 32 32)">
+<path fill="#566eaf" fill-rule="evenodd" d="M32 16 34 23H30Z"/>
+</g>
+<circle cx="32" cy="32" r="7" fill="#c5cfeb"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>东晋 · 竹影</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#d3e6cd"/><stop offset=".52" stop-color="#a5cc99"/><stop offset="1" stop-color="#80b770"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M22 59 27 42 32 42 29 59ZM28 39 31 25 35 25 32 39ZM32 22 36 5 39 10 36 22Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M30 24Q11 23 6 7Q24 8 30 24M37 24Q46 9 61 13Q53 25 37 24M36 28Q54 27 56 42Q39 40 36 28M25 37Q16 28 4 37Q13 42 25 37"/>
+<path fill="#6f9f61" fill-rule="evenodd" d="M24 41Q12 41 8 56Q23 52 24 41M35 42Q45 42 49 55Q36 52 35 42"/>
+</svg>

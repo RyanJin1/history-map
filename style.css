@@ -1,0 +1,149 @@
+@font-face {
+  font-family: Brush;
+  font-display: swap;
+  src: url(assets/brush.woff2);
+}
+:root {
+  color-scheme: dark;
+  --ink: #ece8e8;
+  --secondary: #c7c0c1;
+  --muted: #b7adaf;
+  --red: #d99499;
+  --line: #a04e57;
+  --rim: #65383f;
+  --rule: #45292e;
+  --paper: #0c0b0eee;
+  --wash: #82394424;
+  --glow: 0 0 14px #8c38442e, inset 0 0 13px #8c38441f;
+  --shadow: 0 4px 12px #0005;
+  --digits: 'SFMono-Regular', ui-monospace, 'Menlo', monospace;
+  --head: 68px;
+  --gap: 26px;
+  --foot: 130px;
+  --serif: 'Songti SC', STSong, 'Noto Serif CJK SC', 'SimSun', serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  background: #070709;
+  user-select: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+button:enabled:active {
+  background-color: var(--wash);
+  color: #fad4d7;
+}
+input {
+  caret-color: var(--red);
+}
+a {
+  text-underline-offset: 3px;
+}
+body {
+  font-variant-numeric: tabular-nums;
+}
+button {
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  transition:
+    color 0.16s,
+    background 0.16s,
+    box-shadow 0.2s,
+    border-color 0.2s,
+    filter 0.2s;
+}
+button:enabled:hover,
+a:hover {
+  color: #efb5b8;
+}
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+  box-shadow: var(--glow);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+svg {
+  display: block;
+  flex: none;
+}
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  backdrop-filter: blur(9px);
+}
+a {
+  color: inherit;
+}
+
+::selection {
+  background: #713841;
+  color: #fff;
+}
+* {
+  scrollbar-color: #65353e transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 1100px) {
+  :root {
+    --gap: 18px;
+    --head: 62px;
+    --foot: 120px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --gap: 12px;
+    --head: 56px;
+    --foot: 156px;
+  }
+}
+@media (max-height: 640px) {
+  :root {
+    --head: 48px;
+    --gap: 10px;
+  }
+}
+@media (max-height: 480px) and (min-width: 640px) {
+  :root {
+    --foot: 102px;
+  }
+}

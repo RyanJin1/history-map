@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>秦国 · 玄鸟</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#d9dde7"/><stop offset=".52" stop-color="#b2bbce"/><stop offset="1" stop-color="#929fba"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M30 23Q16 20 3 6L8 23 27 32 28 36 8 27 13 37 26 42 17 53 28 48 32 41Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M30 23Q16 20 3 6L8 23 27 32 28 36 8 27 13 37 26 42 17 53 28 48 32 41Z"/>
+</g>
+<path fill="#d7dbe5" fill-rule="evenodd" d="M29 22 27 12 33 6 43 13 35 14 35 27Z"/>
+<path fill="#7f8aa2" fill-rule="evenodd" d="M32 26 38 36 32 61 26 36Z"/>
+</svg>

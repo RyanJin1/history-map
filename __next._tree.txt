@@ -1,0 +1,5 @@
+:HL["/history-map/_next/static/chunks/405dmueqfxws2.css","style"]
+:HL["/history-map/style.css","style"]
+:HL["/history-map/assets/brush.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"QydouxFthwR9YFpygW7UC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

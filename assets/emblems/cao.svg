@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>曹魏 · 铜雀台</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c4d8f0"/><stop offset=".52" stop-color="#88afe1"/><stop offset="1" stop-color="#578fd5"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 4 36 9 33 12Q42 14 51 6Q48 17 35 19L32 23 29 19Q16 17 13 6Q22 14 29 12L28 8Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 27Q17 29 26 21L32 26 38 21Q47 29 61 27L55 34H9ZM13 37H19V45H13ZM24 37H40V45H35V41H29V45H24ZM45 37H51V45H45Z"/>
+<path fill="#4c7cb9" fill-rule="evenodd" d="M10 47H54L59 54H5ZM17 56H47L32 61Z"/>
+</svg>

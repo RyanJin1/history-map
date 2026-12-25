@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>隋 · 长桥水月</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c4e5e9"/><stop offset=".52" stop-color="#87cad2"/><stop offset="1" stop-color="#56b5bf"/></linearGradient></defs>
+<circle cx="32" cy="12" r="7" fill="#4b9da6"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M3 31Q32 5 61 31V43H54Q32 10 10 43H3ZM8 33 17 27 9 38ZM56 33 47 27 55 38Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M6 47Q18 38 32 44T58 45Q48 55 32 50T6 47M16 55Q26 51 49 56Q35 62 16 55Z"/>
+</svg>

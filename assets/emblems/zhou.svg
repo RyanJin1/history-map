@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>西周 · 双耳鼎</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f0e2c5"/><stop offset=".52" stop-color="#e0c58a"/><stop offset="1" stop-color="#d3ad5a"/></linearGradient></defs>
+<path fill="none" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M15 20V9H24V20"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M17 39 24 42 21 57 14 59ZM8 24H29V43H22Q11 42 10 36ZM15 29 17 35 24 37V29Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="none" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M15 20V9H24V20"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M17 39 24 42 21 57 14 59ZM8 24H29V43H22Q11 42 10 36ZM15 29 17 35 24 37V29Z"/>
+</g>
+<path fill="url(#metal)" fill-rule="evenodd" d="M5 16H59L56 21H8ZM30 25H34V57L32 60 30 57Z"/>
+<path fill="#b8974e" fill-rule="evenodd" d="M27 7H37L32 13Z"/>
+</svg>

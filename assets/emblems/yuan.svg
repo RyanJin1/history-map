@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>元 · 朔风骏马</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#c9daef"/><stop offset=".52" stop-color="#92b4de"/><stop offset="1" stop-color="#6596d1"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M16 8 30 14 36 3 38 14Q55 24 58 51L47 43 50 60 38 51Q31 41 33 31L23 40 13 42 5 33 19 18ZM20 24 26 23 29 19 23 20ZM11 33 15 36 16 31Z"/>
+<path fill="#5882b6" fill-rule="evenodd" d="M41 10Q54 10 59 26L51 22 59 37 50 30ZM27 42 31 51 19 58Z"/>
+</svg>

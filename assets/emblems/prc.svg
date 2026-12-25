@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>中华人民共和国 · 城楼新曙</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f2bdc3"/><stop offset=".52" stop-color="#e57a85"/><stop offset="1" stop-color="#db4353"/></linearGradient></defs>
+<path fill="#bf3a48" fill-rule="evenodd" d="M32 2 35 10 44 10 37 15 40 23 32 18 24 23 27 15 20 10 29 10Z"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M10 20Q19 25 32 22Q45 25 54 20L48 29H16ZM17 31H47L50 34 61 32 56 39H8L3 32 14 34ZM10 42H54L59 56H37V51A5 5 0 0 0 27 51V56H5ZM14 54H20V50A3 3 0 0 0 14 50ZM44 54H50V50A3 3 0 0 0 44 50Z"/>
+</svg>

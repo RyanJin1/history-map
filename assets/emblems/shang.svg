@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>商 · 饕餮</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#e8d6c4"/><stop offset=".52" stop-color="#d0ab86"/><stop offset="1" stop-color="#bd8955"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M28 15 17 5 3 8 5 22 18 26 18 17 13 16 13 20 10 19 9 12 16 11 23 18 23 26 28 29ZM4 26 29 33 29 45 18 45 8 39ZM12 33 16 39 23 40 23 36Z"/>
+<path fill="#a4774a" fill-rule="evenodd" d="M8 44 16 48 26 48 26 55 19 59 12 54 20 54 20 52 13 51Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M28 15 17 5 3 8 5 22 18 26 18 17 13 16 13 20 10 19 9 12 16 11 23 18 23 26 28 29ZM4 26 29 33 29 45 18 45 8 39ZM12 33 16 39 23 40 23 36Z"/>
+<path fill="#a4774a" fill-rule="evenodd" d="M8 44 16 48 26 48 26 55 19 59 12 54 20 54 20 52 13 51Z"/>
+</g>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 6 36 13 34 28H30L28 13ZM32 46 36 53 32 61 28 53Z"/>
+</svg>

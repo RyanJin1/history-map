@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>唐 · 宝相花</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#f5debf"/><stop offset=".52" stop-color="#eabd7d"/><stop offset="1" stop-color="#e2a248"/></linearGradient></defs>
+<g transform="rotate(0 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(45 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(90 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(135 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(180 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(225 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(270 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<g transform="rotate(315 32 32)">
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 2 39 11 32 22 25 11ZM32 8 30 12 32 16 34 12Z"/>
+</g>
+<circle fill="none" cx="32" cy="32" r="7" stroke="#c58d3f" stroke-width="4"/>
+<circle cx="32" cy="32" r="2.6" fill="#f4ddbb"/>
+</svg>

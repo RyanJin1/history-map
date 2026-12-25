@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+<title>西夏 · 贺兰高塔</title>
+<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="20" y1="5" x2="38" y2="60"><stop stop-color="#eed4c4"/><stop offset=".52" stop-color="#dda887"/><stop offset="1" stop-color="#cf8556"/></linearGradient></defs>
+<path fill="url(#metal)" fill-rule="evenodd" d="M32 3 40 16H24ZM22 19H42L46 25H18ZM18 28H46L50 34H14ZM14 37H50L55 43H9ZM9 46H55L60 53H4Z"/>
+<path fill="#b4744b" fill-rule="evenodd" d="M18 56H46L32 61Z"/>
+<path fill="#edd2c0" fill-rule="evenodd" d="M13 16 17 20 13 24 9 20Z"/>
+<g transform="translate(64 0) scale(-1 1)">
+<path fill="#edd2c0" fill-rule="evenodd" d="M13 16 17 20 13 24 9 20Z"/>
+</g>
+</svg>
