@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useLayoutEffect, useRef } from 'react'
 import { icons } from './icons'
 import { emblemSrc } from '../domain/emblems'
+import { siteRoot } from '../siteRoot'
 
 export const css = (vars: Record<string, string | number>) => vars as CSSProperties
 export function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: number }) {
@@ -22,8 +23,7 @@ export function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: num
   )
 }
 export function Emblem({ name, size }: { name: string; size: number }) {
-  const base = typeof location !== 'undefined' && location.protocol === 'file:' ? '' : '/'
-  return <img src={base + emblemSrc(name)} width={size} height={size} alt="" />
+  return <img src={siteRoot + emblemSrc(name)} width={size} height={size} alt="" />
 }
 export function Dialog({
   title,

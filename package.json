@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 8108",
     "build": "next build",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/history-map npm run build && touch out/.nojekyll",
     "build:offline": "node scripts/offline.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run src",

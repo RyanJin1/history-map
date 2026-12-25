@@ -7,7 +7,7 @@ await build({
   platform: 'browser',
   bundle: true,
   minify: true,
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_BASE_PATH': '""' },
 })
 
 // Keep the texture out of the startup bundle. file:// cannot read back

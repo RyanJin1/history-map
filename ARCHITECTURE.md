@@ -54,6 +54,8 @@
 
 网站将 `out/` 作为 HTTP 服务根目录。双击离线版使用 [独立入口](src/offline.tsx) 和 [esbuild 脚本](scripts/offline.mjs)。复制离线版时保留根目录的 `index.html`、`offline/`、`assets/`、`style.css`、`seal.svg` 和 `SOURCES.md`。请同时保留源代码和许可文件，方便查阅史料及授权说明。
 
+[GitHub Pages](https://ryanjin1.github.io/history-map/) 从 `gh-pages` 分支根目录发布。执行 `npm run build:pages` 会为站点设置 `/history-map` 前缀，并生成保留 `_next` 资源所需的 `.nojekyll`。将 `out/` 的完整内容（含隐藏文件）同步到该分支即可更新网站。常规 `npm run build` 仍用于根路径部署。
+
 ## 山河洞察
 
 [洞察入口](src/insights/Insights.tsx) 使用独立的全屏对话框。主图继续保留相机和图层，进入时暂停播放。退出恢复主图，只有点击查看当年地图才调用主图的年份切换。按 Esc 先关闭统计说明或退出沉浸播放，再返回热力图、退出洞察。

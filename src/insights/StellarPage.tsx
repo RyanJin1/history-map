@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Emblem, Icon } from '../features/ui'
+import { siteRoot } from '../siteRoot'
 import { matchesPerson, type Person } from './imperial'
 import { houses, index, persons, point } from './chronicle'
 import { termLabel } from './lineageData'
@@ -97,10 +98,10 @@ export default function StellarPage() {
     showPreview(undefined)
     setHidden(next)
   }
-  const [mapHref, setMapHref] = useState('/')
+  const [mapHref, setMapHref] = useState(siteRoot || './index.html')
   useEffect(() => {
     setFocus(index.get(new URLSearchParams(location.search).get('person') ?? ''))
-    const home = location.protocol === 'file:' ? './index.html' : '/'
+    const home = siteRoot || './index.html'
     let saved = ''
     try {
       saved = sessionStorage.getItem('shanheji.map') ?? ''
@@ -176,13 +177,7 @@ export default function StellarPage() {
       )}
       <footer className={styles.footer}>
         <span>夏为传说世系 · 横向间距不代表年数</span>
-        <a
-          href={
-            typeof location !== 'undefined' && location.protocol === 'file:' ? 'SOURCES.md' : '/SOURCES.md'
-          }
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a href={siteRoot + 'SOURCES.md'} target="_blank" rel="noreferrer">
           史料与口径 ↗
         </a>
       </footer>

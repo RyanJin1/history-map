@@ -1,5 +1,6 @@
 import { writeLocation, type AtlasStore } from '../state/atlas'
 import { Icon } from './ui'
+import { siteRoot } from '../siteRoot'
 
 export function StellarLink({ store }: { store: AtlasStore }) {
   function rememberMap() {
@@ -15,7 +16,7 @@ export function StellarLink({ store }: { store: AtlasStore }) {
 
   return (
     <a
-      href={location.protocol === 'file:' ? '?view=stars' : '/stars/'}
+      href={location.protocol === 'file:' ? '?view=stars' : siteRoot + 'stars/'}
       title="世系"
       aria-label="世系"
       onClick={rememberMap}
